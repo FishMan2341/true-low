@@ -74,3 +74,63 @@ def test_renegotiated_lines_are_not_counted_at_bid_price():
     g = pipeline.at_bid_price(paid, low).iloc[0]
     assert (g.bq, g.co, g.pq, g.amt) == (1, .5, 1.5, 10500)
     assert pipeline.at_bid_price(paid, low, all_lines=True).iloc[0].pq == 2.5
+
+
+def test_fixed_reader_keeps_short_line_numbers_and_ignores_notes():
+    from truelow import packages_fixed
+    w = lambda x, y, t: (x, y, x + 10, y + 8, t)
+    row = lambda y, line, code, paid: [w(x, y, t) for x, t in [(16, line), (57, code), (141, "HMA"), (339, "TON"), (405, "50.000"), (489, "0.000"), (585, "10.000"), (659, paid), (703, "500.00")]]
+    page = [w(16, 0, "CONTRACT"), w(40, 0, "LINE"), w(60, 0, "ITEMS")] + row(20, "0065", "03406106", "10.00") + [w(166, 40, "MATERIAL"), w(190, 40, "ON"), w(200, 40, "HAND")] \
+        + row(60, "141", "03406107", "20.00") + [w(166, 80, "CHANGE"), w(190, 80, "ORDER"), w(210, 80, "003")] + row(100, "0070", "03406108", "30.00") \
+        + [w(16, 120, "WORK"), w(40, 120, "PERFORMED"), w(80, 120, "THIS"), w(100, 120, "PERIOD")] + row(140, "0075", "03406109", "40.00")
+    got = lambda m: [(i[0], i[7]) for i in m.parse_pages([page])[1]]
+    assert got(packages) == [("0065", 10.0)]  # the reader used in the locked test, faults and all
+    assert got(packages_fixed) == [("0065", 10.0), ("141", 20.0), ("0070", 30.0)]
+
+
+def test_other_price_lines_and_definitions():
+    from truelow import corrected
+    it = pd.DataFrame(dict(cn="c", job="j", code=["01000001", "01680002"], unit=["SY", "MG"], qty=[100., 10.], low_price=[10., 5.], co=[-100., 0.], r=[0., 3.], r_no_co=[1., 3.]))
+    paid = pd.DataFrame([("j", "01000001", 10., 100., -100., 0.), ("j", "01000001", 11., 0., 80., 80.), ("j", "01680002", 50., 0., 1., 1.), ("j", "01680002", 5., 10., 0., 30.)], columns="job code p bq co pq".split())
+    d = {k: v.round(3).tolist() for k, v in corrected.definitions(it, paid).items()}
+    assert d["Also count the same item bought at a renegotiated price"] == [.8, 3]
+    assert d["Count every line under the item code, at any price"] == [.8, 3.1]
+    assert d["Items deleted by change order stay at the planned quantity"] == [1, 3] and d["No item may halve or double"] == [.5, 2]
+    assert d["Leave out watering, erosion control and crash trucks"] == [0, 1]
+
+
+def test_one_formula_orders_a_safe_lead_above_a_risky_one():
+    from truelow import corrected
+    I = pd.DataFrame(dict(cn=["a", "a", "b", "b"], code=["01000001", "05000001"] * 2, unit=["SY", "LS"] * 2, qty=[100., 1.] * 2, eng=[10., 1000.] * 2))
+    C = pd.DataFrame(dict(cn=["a", "b"], date=pd.Timestamp("2021-01-05")))
+    M = {"a": pd.DataFrame({1: [10., 1000.], 2: [10.1, 1500.]}, index=["01000001", "05000001"]), "b": pd.DataFrame({1: [20., 1000.], 2: [10., 2050.]}, index=["01000001", "05000001"])}
+    H = pd.DataFrame(dict(code="01000001", unit="SY", val=1000., r=np.linspace(0, 2, 200), known=pd.Timestamp("2020-01-01")))
+    H = pd.concat([H, H.assign(code="05000001", unit="LS", r=np.linspace(.99, 1.01, 200))])
+    z = corrected.noise_ratio(["a", "b"], C, I, M, H)
+    assert z["a"] > 5 > z["b"] > 0
+
+
+def test_web_files_agree_with_results():
+    import json, pathlib
+    J = lambda p: json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
+    r, a, m, d = (J(f"web/{n}.json") for n in ("results", "auctions", "money", "december_2026"))
+    for t, n in zip(r["tests"], ("2021_2022", "2023_2024")):
+        c = J(f"results/corrected_{n}.json"); assert (t["corrected"]["contracts"], t["corrected"]["flips"]) == (c["n"], c["flips"])
+        assert sum(b["n"] for b in t["corrected"]["bins"]) == c["n"]
+    assert r["tests"][0]["as_run"]["flips"] == J("results/locked_2021_2022.json")["flips"] == 133
+    assert sum(g["flips"] for g in r["pooled"]["groups"]) == r["headline"]["flips"]
+    assert all(sum(s["dollars"]) == s["flips"] == len(s["flips_list"]) for s in m["sets"]) and len(d["contracts"]) == 45
+    for x in a["auctions"]:
+        t = [b["rest_final"] + sum(i["final"] * i["prices"][j] for i in x["items"]) for j, b in enumerate(x["bidders"])]
+        assert np.allclose(t, [b["final"] for b in x["bidders"]], rtol=1e-5, atol=2) and (min(t[1:]) < t[0]) == x["flipped"]
+
+
+def test_locked_files_are_untouched():
+    want = ["forecasts/sealed_2021_2022.csv", "forecasts/sealed_2023_2024.csv"]
+    import subprocess
+    for f in want + ["forecasts/simple_models.json", "results/locked_2021_2022.json", "results/locked_2021_2022.csv", "truelow/packages.py", "truelow/rerun.py", "truelow/pipeline.py", "truelow/evaluate.py", "truelow/locked_test.py", "PREREG.md"]:
+        tag = "test-result"
+        old = subprocess.run(["git", "rev-parse", f"{tag}:{f}"], capture_output=True, text=True)
+        if old.returncode:
+            pytest.skip("tags not present in this checkout")
+        assert subprocess.run(["git", "hash-object", f], capture_output=True, text=True).stdout == old.stdout, f

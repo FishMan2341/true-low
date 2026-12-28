@@ -6,5 +6,6 @@
 - **Texas Government Code 552.0222 and 552.022(a)(3)** (read on texas.public.law): contracting information is public, naming total and item prices, parties and performance; so is contract information on spending public funds.
 
 **So:** own scores, aggregates, per-contract bid totals, item quantities and prices quoted as facts are fine, credited to TxDOT.
+**Company names:** `web/auctions.json` shows bidder names as printed on the public bid tabulation, for 12 contracts. They are facts about public contracts, and nothing here says any bidder did something wrong. Forecasts for recent lettings are published without names.
 **Not done:** no explicit open licence exists, so the PDFs and bulk tables are not re-hosted, TxDOT's logo is not used, and no endorsement is implied.
 Ask TxDOT before any bulk redistribution.

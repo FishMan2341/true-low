@@ -1,28 +1,29 @@
-# From the open period (lettings to 2020: 2,755 contracts, 307 flips)
+# Money, items, and recent lettings
 
-A flip is luck of quantities or ordinary pricing, never a claim that anyone cheated or that an award was wrong.
-
-## A plain example
-**Installing cable barriers, Dallas County, let 8 July 2020, 8 bidders (contract 07203017).**
-The low bid was $4,220,770; the runner-up bid $4,807,383. The plans called for 101,088 units of plant watering (item unit "MG"). The low bidder priced a unit at $2.63; the seventh-ranked bidder at $50.68.
-None was paid for at the bid price (183 units were bought later at $3.29), and the topsoil and seeding items were not used either; sod was laid instead.
-At the quantities paid, the low bidder's prices came to $2,792,591. The seventh bidder's $8,089,641 bid came to $1,874,425, the lowest of all. That is $918,166 less. Six of the seven rivals would have come out below the low bidder.
-The score, using only bid-day information and earlier contracts, gave a 90% chance of a flip.
-Two caveats: this is among the most extreme cases, and new items added later ($0.5M here) are left out of every bidder's total.
+A flip is luck of quantities or ordinary pricing, never a claim that anyone cheated or that an award was wrong. Prices are held fixed throughout.
 
 ## The money
-| Excess in a flip | Open (307) | Locked test (133) |
-|---|---|---|
-| Median | $32k (1.8%) | $53k (2.3%) |
-| Upper quarter starts at | $97k | $136k |
-| Top tenth starts at | $294k | $270k |
-| Largest | $3.38M | $2.56M |
-| Over $100k | 75 | 44 |
-| Over $1M | 3 | 2 |
+Two rules, because the choice matters more for dollars than for the flip rate. The second also counts an item bought again at a renegotiated price: within 25% of the bid price, or where a change order had cut the original line.
 
-Of all 440 flips, a quarter are worth under $10,000 and 27% over $100,000. The largest 22 (5%) hold 45% of the dollars. In total $37.0M (0.26% of dollars paid at bid prices) in the open period and $17.5M (0.36%) in the test.
+| Difference in a flip | 2021-22, bid price only | 2021-22, with renegotiated | 2023-24, bid price only | 2023-24, with renegotiated |
+|---|---|---|---|---|
+| Flips | 133 | 132 | 130 | 128 |
+| Median | $53k (2.3%) | $42k (2.2%) | $47k (2.6%) | $50k (2.8%) |
+| Under $10k | 30 | 30 | 28 | 26 |
+| Over $100k | 44 | 41 | 40 | 43 |
+| Over $1M | 2 | 1 | 2 | 2 |
+| Largest | $2.56M | $1.52M | $1.17M | $1.17M |
+| Total | $17.5M (0.35%) | $13.6M (0.26%) | $14.8M (0.30%) | $15.9M (0.32%) |
+
+The $2.56M case is a seal coat job in Walker County (contract 10223004). 9,806 tons of asphalt were bought at $551.25 instead of the bid $525.00, so the first rule counts them as none used. Under the second rule it is not a flip. Use the second rule for dollars.
+
+## A labelled extreme: Dallas County
+**This is not typical.** It had the highest flip chance (90%) of all 2,016 scored contracts let 2018-2020.
+Installing cable barriers, let 8 July 2020, 8 bidders (contract 07203017). The low bid was $4,220,770. The plans called for 101,088 units of plant watering, which the low bidder priced at $2.63 and the seventh-ranked bidder at $50.68. A change order removed all of it. None was paid at the bid price; 183 units were bought later at a new price of $3.29, which the rule leaves out.
+At the quantities paid at bid prices, the low bidder's prices come to $2,792,591 and the seventh bidder's to $1,874,425. New items added later, about $0.5M, are left out of every total.
 
 ## Which items cause flips
+Lettings to 2020, counted with the original file reader (307 flips).
 No single category causes most of them, but small, easily misjudged items punch above their weight. Counting the one item that moved each open flip most:
 
 | Category | Share of flips led | Share of bid dollars |
@@ -43,3 +44,4 @@ Backtest on open 2019-2020 lettings, pretending every number had changed: matchi
 Outcomes for new lettings take one to several years.
 
 Tried on the letting of 1-2 December 2026 with history from lettings through 2020 only and the item-family fallback: 45 of 47 construction jobs could be scored (two had one bidder). For 43, item prices rebuild the published totals within 0.1%. Fourteen show a flip chance over 30%, the highest 54%. This shows that scoring works, not that those forecasts are right.
+The website shows them only as low, medium or high, each with the past flip rate of that group (1.6%, 10.8%, 45.3%), because forecasts of 10% to 30% have run too high.

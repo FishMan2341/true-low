@@ -1,0 +1,193 @@
+{
+ "n": 1081,
+ "flips": 128,
+ "clusters": 237,
+ "auc": {
+  "p_flip": 0.8532184548793285,
+  "simple_gap": 0.7557630508919203,
+  "simple_gap_disparity": 0.8184352046169989,
+  "simple_all_simple": 0.8225177072402938
+ },
+ "auc_ci": {
+  "p_flip": [
+   0.8198335141961798,
+   0.8841805976036694
+  ],
+  "simple_gap": [
+   0.7131938460334577,
+   0.7982095747559713
+  ],
+  "simple_gap_disparity": [
+   0.7836307978525431,
+   0.8510543449387152
+  ],
+  "simple_all_simple": [
+   0.7877260526886204,
+   0.8557764671304231
+  ]
+ },
+ "lead_over_gap": 0.09745540398740815,
+ "lead_over_gap_ci": [
+  0.06580056059292853,
+  0.13027917110583037
+ ],
+ "best_simple": "simple_all_simple",
+ "lead_over_best_simple": 0.03070074763903463,
+ "lead_over_best_simple_ci": [
+  0.012739474655992598,
+  0.048905241733357474
+ ],
+ "ece": 0.02580619796484736,
+ "mean_forecast": 0.13732146160962072,
+ "flip_rate": 0.11840888066604996,
+ "flip_rate_ci": [
+  0.09792168418860676,
+  0.14133276868771938
+ ],
+ "mean_miss_ci": [
+  0.0002581720833153705,
+  0.03648864163690486
+ ],
+ "bins": [
+  {
+   "bin": "(-1.0, 0.02]",
+   "n": 393,
+   "said": 0.0038498727735368954,
+   "got": 0.010178117048346057
+  },
+  {
+   "bin": "(0.02, 0.05]",
+   "n": 108,
+   "said": 0.03482407407407408,
+   "got": 0.046296296296296294
+  },
+  {
+   "bin": "(0.05, 0.1]",
+   "n": 122,
+   "said": 0.07465163934426229,
+   "got": 0.040983606557377046
+  },
+  {
+   "bin": "(0.1, 0.2]",
+   "n": 162,
+   "said": 0.14715123456790125,
+   "got": 0.10493827160493827
+  },
+  {
+   "bin": "(0.2, 0.3]",
+   "n": 117,
+   "said": 0.2468525641025641,
+   "got": 0.21367521367521367
+  },
+  {
+   "bin": "(0.3, 0.4]",
+   "n": 70,
+   "said": 0.34980357142857144,
+   "got": 0.3
+  },
+  {
+   "bin": "(0.4, 1.0]",
+   "n": 109,
+   "said": 0.5216192660550458,
+   "got": 0.46788990825688076
+  }
+ ],
+ "marks": {
+  "primary": true,
+  "s1_best_simple": true,
+  "s2_calibration": true,
+  "s3_one_in_nine": true,
+  "enough_data": true
+ },
+ "exclusions": {
+  "ok": 1081,
+  "not final": 329,
+  "under 95% of bid value matched": 36,
+  "under half the bid paid at bid prices": 23,
+  "package is for another letting": 19,
+  "no package": 1,
+  "nothing built": 0
+ },
+ "by_year": {
+  "2023": {
+   "n": 582,
+   "flips": 69,
+   "auc_rerun": 0.8749752803909936,
+   "auc_gap": 0.767268412577337
+  },
+  "2024": {
+   "n": 499,
+   "flips": 59,
+   "auc_rerun": 0.8286209553158705,
+   "auc_gap": 0.739406779661017
+  }
+ },
+ "without_change_orders": {
+  "n": 1081,
+  "rate": 0.08325624421831637,
+  "auc_rerun": 0.875849310460814,
+  "auc_gap": 0.788423590088575
+ },
+ "sensitivity": {
+  "including jobs under half built as bid": {
+   "n": 1100,
+   "flips": 134,
+   "flip_rate": 0.12181818181818181,
+   "lead_over_gap": 0.0938282191526838,
+   "lead_over_gap_ci": [
+    0.06075420296186426,
+    0.1259823686425373
+   ],
+   "best_simple": "simple_all_simple",
+   "lead_over_best_simple": 0.030642594481011143,
+   "lead_over_best_simple_ci": [
+    0.012551946447424581,
+    0.04864040304990675
+   ],
+   "auc": 0.8497690120824449,
+   "auc_gap": 0.7559407929297611
+  },
+  "first freeze rule: all lines under an item code": {
+   "n": 1099,
+   "flips": 137,
+   "flip_rate": 0.12465878070973613,
+   "lead_over_gap": 0.08834620695934559,
+   "lead_over_gap_ci": [
+    0.05923806152710316,
+    0.11757098871447293
+   ],
+   "best_simple": "simple_all_simple",
+   "lead_over_best_simple": 0.02467487139019986,
+   "lead_over_best_simple_ci": [
+    0.007302558774688844,
+    0.04135311666497367
+   ],
+   "auc": 0.8529826850994734,
+   "auc_gap": 0.7646364781401278
+  },
+  "change orders deleted under 5% of the bid": {
+   "n": 874,
+   "flips": 99,
+   "flip_rate": 0.11327231121281464,
+   "lead_over_gap": 0.08273704789833825,
+   "lead_over_gap_ci": [
+    0.04985121203131576,
+    0.11674344895392462
+   ],
+   "best_simple": "simple_all_simple",
+   "lead_over_best_simple": 0.02316063864450968,
+   "lead_over_best_simple_ci": [
+    0.0030964607594370667,
+    0.04340079701707397
+   ],
+   "auc": 0.8669664385793419,
+   "auc_gap": 0.7842293906810036
+  }
+ },
+ "excess_dollars": {
+  "total_low_final": 4751882762.2948,
+  "total": 14650054.368689986,
+  "median": 47035.54000000001,
+  "median_pct": 0.026455347152339548
+ }
+}

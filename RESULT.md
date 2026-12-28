@@ -1,5 +1,7 @@
 # Result of the locked test: passed, all marks
 
+> Figures below are as run on 28 December 2026. Notes marked **Corrected** were added later the same day; see [AMENDMENTS.md](AMENDMENTS.md).
+
 Run once on 28 December 2026, offline, from the code and forecasts tagged `test-freeze-2`. The run completed; nothing was repeated or changed. The 1,187 packages were downloaded first, unopened (hashes in `results/packages_2021_2022_manifest.json`).
 1,031 contracts, 133 flips, 240 low-bidder firms.
 
@@ -41,9 +43,12 @@ By year: 2021 .856 vs .801 (609 contracts); 2022 .914 vs .822 (422).
 ## Money is modest
 In the 133 flips the median excess was $53k, or 2.3%. All flips together: $17.5M on $4.84B paid at bid prices (0.36%).
 
+**Corrected:** $2.56M of that is one contract (10223004) where 9,806 tons of asphalt, bought at $551.25 instead of the bid $525.00, counted as none used. Counting the same item at a renegotiated price removes that flip and lowers the total to $13.6M (0.26%), the median to $42k.
+
 ## What this does not show
 - That another bidder would have built the job for less. It assumes the same quantities under any winner.
-- That anyone bid improperly or that an award was wrong. Awards follow the bid-day total by rule.
+- That anyone bid improperly or that an award was wrong. **Corrected:** an earlier version said awards follow the bid-day total by rule. TxDOT's design manual says the Commission must reject a materially unbalanced bid. This score is not a finding that any bid was unbalanced.
+- That the rate is exactly 12.9%. It runs from 7.4% to 13.4% depending on how final quantities are counted ([README](README.md)).
 - Anything outside Texas state-let construction contracts.
 
-2023-2024 lettings remain sealed: forecasts are committed, packages were not fetched.
+**Corrected:** the 2023-2024 lettings are no longer sealed. A separate audit in this project ran this same frozen code on them once: 1,081 contracts, 128 flips, .853 against .756, every mark passed. 77% of those contracts were finished.

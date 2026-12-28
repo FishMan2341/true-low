@@ -44,3 +44,13 @@ Numbers above use the scout's outcome rule, which had the counting mistake descr
 ## Locked test
 - 2021-2022 lettings, scored once from `test-freeze-2`: all marks passed. See RESULT.md.
 - After it: an item-renumbering backtest and descriptive tables on money and item categories. These changed nothing in the score.
+
+## After the tests (28 December 2026)
+Details and effects are in AMENDMENTS.md. None of this changed a forecast.
+- A separate audit reproduced the locked flips and ran the frozen code once on 2023-2024: all marks passed.
+- Two file-reader faults fixed; all three periods recounted.
+- Nine ways of counting final quantities: 2021-2022 flip rate 7.4% to 13.4%.
+- One-formula rival (lead divided by item quantity noise, same histories): .867 and .838, against .878 and .854 for the score. Pooled lead of the score +.014 [+.006, +.022].
+- The audit also tried boosted trees on 14 features (.856, .831) and several gap variants. None beat the score.
+- Browser-sized replay (up to 40 items, 101 history points each): within 3 points of the full model on 12 contracts.
+- Missed at first: the 2022 Michigan DOT report, which had already combined item quantity histories with simulation.

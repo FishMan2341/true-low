@@ -1,0 +1,123 @@
+{
+ "what": "Committed forecasts scored again with the corrected package reader. A correction after the test, not a new test.",
+ "n": 1045,
+ "flips": 133,
+ "clusters": 241,
+ "auc": {
+  "p_flip": 0.877934969001451,
+  "simple_gap": 0.8083118981664688,
+  "simple_gap_disparity": 0.8408273974409709,
+  "simple_all_simple": 0.8406171679197995
+ },
+ "auc_ci": {
+  "p_flip": [
+   0.8464082890639056,
+   0.9077259492696547
+  ],
+  "simple_gap": [
+   0.7685087856841639,
+   0.8461383331078279
+  ],
+  "simple_gap_disparity": [
+   0.8039851738404793,
+   0.874931376325738
+  ],
+  "simple_all_simple": [
+   0.8053999312559253,
+   0.872920567706545
+  ]
+ },
+ "lead_over_gap": 0.0696230708349822,
+ "lead_over_gap_ci": [
+  0.04104194487527269,
+  0.10135514757559709
+ ],
+ "best_simple": "simple_gap_disparity",
+ "lead_over_best_simple": 0.03710757156048006,
+ "lead_over_best_simple_ci": [
+  0.01692507836109753,
+  0.058975124796897954
+ ],
+ "ece": 0.0309299043062201,
+ "mean_forecast": 0.13792942583732057,
+ "flip_rate": 0.12727272727272726,
+ "flip_rate_ci": [
+  0.10515431706490426,
+  0.15017402368504434
+ ],
+ "mean_miss_ci": [
+  -0.007200471062658082,
+  0.027676879699439494
+ ],
+ "bins": [
+  {
+   "bin": "(-1.0, 0.02]",
+   "n": 360,
+   "said": 0.003672916666666667,
+   "got": 0.005555555555555556
+  },
+  {
+   "bin": "(0.02, 0.05]",
+   "n": 124,
+   "said": 0.035397177419354844,
+   "got": 0.04032258064516129
+  },
+  {
+   "bin": "(0.05, 0.1]",
+   "n": 118,
+   "said": 0.07312711864406778,
+   "got": 0.07627118644067797
+  },
+  {
+   "bin": "(0.1, 0.2]",
+   "n": 160,
+   "said": 0.14644531249999998,
+   "got": 0.0875
+  },
+  {
+   "bin": "(0.2, 0.3]",
+   "n": 105,
+   "said": 0.2464952380952381,
+   "got": 0.13333333333333333
+  },
+  {
+   "bin": "(0.3, 0.4]",
+   "n": 74,
+   "said": 0.34345608108108105,
+   "got": 0.33783783783783783
+  },
+  {
+   "bin": "(0.4, 1.0]",
+   "n": 104,
+   "said": 0.5294879807692308,
+   "got": 0.6153846153846154
+  }
+ ],
+ "marks": {
+  "primary": true,
+  "s1_best_simple": true,
+  "s2_calibration": true,
+  "s3_one_in_nine": true,
+  "enough_data": true
+ },
+ "exclusions": {
+  "ok": 1045,
+  "not final": 76,
+  "under half the bid paid at bid prices": 39,
+  "under 95% of bid value matched": 21,
+  "package is for another letting": 20,
+  "no package": 1
+ },
+ "one_formula": {
+  "auc": 0.8668134151167393,
+  "auc_ci": [
+   0.8312710398977656,
+   0.8992673030520103
+  ],
+  "lead_of_rerun": 0.011121553884711699,
+  "lead_of_rerun_ci": [
+   0.0008497426342468862,
+   0.021427918449824283
+  ]
+ }
+}
