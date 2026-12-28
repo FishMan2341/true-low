@@ -12,6 +12,7 @@ from . import bidtabs, evaluate, packages, rerun
 
 KNOWN_LAG = pd.Timedelta(days=30)
 MIN_COVER = .95
+MIN_BUILT = .5
 OPEN_END = pd.Timestamp("2020-12-31")
 
 
@@ -63,30 +64,51 @@ def build_packages(paths, workers=4):
         if c not in H:
             H[c] = None
     H["report"] = pd.to_datetime(H.report, format="%m/%d/%y", errors="coerce")
-    I = pd.DataFrame(I, columns="job code p bq co pq amt".split()).groupby(["job", "code"])[["bq", "co", "pq", "amt"]].sum().reset_index()
-    return H, I
+    return H, pd.DataFrame(I, columns="job code p bq co pq amt".split())  # one row per printed line
+
+
+def at_bid_price(paid, low, all_lines=False):
+    """Keep only package lines paid at the low bidder's own unit price, then add them up per item.
+
+    Work added later under the same item code at a newly negotiated price is new work, like an added item.
+    low: cn, job, code, low_price."""
+    x = paid.merge(low, on=["job", "code"])
+    if not all_lines:
+        x = x[(x.p - x.low_price).abs() <= np.maximum(.006, .01 * x.low_price)]
+    return x.groupby(["cn", "code"])[["bq", "co", "pq", "amt"]].sum().reset_index()
 
 
 def price_matrix(prices):
     return {cn: g.pivot_table(index="code", columns="bidder", values="price") for cn, g in prices.groupby("cn")}
 
 
-def finished(contracts, items, matrices, heads, paid):
+def finished(contracts, items, matrices, heads, paid, all_lines=False, min_built=MIN_BUILT):
     """Join bids to packages. Returns (items with r, contract table with status). status explains every exclusion."""
     c = contracts.merge(heads, on="job", how="left", suffixes=("", "_pkg"))
     c["status"] = np.select([c.nb < 2, c.cn_pkg.isna(), c.cn_pkg != c.cn, ~c.etype.isin(["FINL", "SUPP"])],
                             ["one bidder", "no package", "package is for another letting", "not final"], "ok")
-    it = items[items.cn.isin(c.cn)].merge(c[["cn", "job"]], on="cn").merge(paid, on=["job", "code"], how="left")
+    it = items[items.cn.isin(c.cn)].merge(c[["cn", "job"]], on="cn")
+    G = {cn: g.set_index("code").qty for cn, g in it.groupby("cn") if cn in matrices}
+    low = pd.concat([matrices[cn][matrices[cn].mul(q, axis=0).sum().idxmin()].rename("low_price").rename_axis("code").reset_index().assign(cn=cn)
+                     for cn, q in G.items()])
+    it = it.merge(low, on=["cn", "code"], how="left")
+    it = it.merge(at_bid_price(paid, it[["cn", "job", "code", "low_price"]], all_lines), on=["cn", "code"], how="left")
     ok = it.bq.notna() & np.isclose(it.bq, it.qty, rtol=.002)
     it["r"] = np.where(ok, it.pq / it.qty, np.nan)
     it["r_no_co"] = np.where(ok, ((it.pq - it.co) / it.qty).clip(lower=0), np.nan)
     allv = {cn: m.mul(items_q, axis=0).sum(1) for cn, m, items_q in
-            ((cn, matrices[cn], g.set_index("code").qty) for cn, g in it.groupby("cn") if cn in matrices)}
+            ((cn, matrices[cn], q) for cn, q in G.items())}
     v = pd.concat(allv, names=["cn", "code"]).rename("allbids").reset_index() if allv else pd.DataFrame(columns=["cn", "code", "allbids"])
     it = it.merge(v, on=["cn", "code"], how="left")
     cover = it.allbids.where(it.r.notna(), 0).groupby(it.cn).sum() / it.allbids.groupby(it.cn).sum()
     c["cover"] = c.cn.map(cover)
     c.loc[(c.status == "ok") & ~(c.cover > MIN_COVER), "status"] = "under 95% of bid value matched"
+    low_bid = (it.qty * it.low_price).groupby(it.cn).sum()
+    c["built"] = c.cn.map((it.r.fillna(1) * it.qty * it.low_price).groupby(it.cn).sum() / low_bid)
+    # items deleted by change order, often swapped for a similar item at a new price
+    gone = it.co <= -.9 * it.qty
+    c["deleted_share"] = c.cn.map((it.qty * it.low_price).where(gone, 0).groupby(it.cn).sum() / low_bid)
+    c.loc[(c.status == "ok") & ~(c.built >= min_built), "status"] = "under half the bid paid at bid prices"
     c["known"] = c.report + KNOWN_LAG
     it["val"] = it.qty * it.eng
     return it, c

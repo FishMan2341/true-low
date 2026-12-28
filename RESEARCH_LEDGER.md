@@ -19,11 +19,16 @@ Everything tried, in order. "Open" = lettings through 2020. AUC .5 is a coin fli
 - Logistic mixes of the score with simple features: no better than the raw score on 2019.
 - 2019 (development): .848 vs .801 for the gap. Lead over the best simple model +.017 [-.006, +.039], not significant.
 - 2020 (scored once after freezing by hash): .849 vs .776. Lead +.073 [+.040, +.112].
-- Diagnostics after 2020 was seen: closed-form noise score .816, size-class-only simulation .828, full score .851 (2019+2020 together); without change-order quantities .908 vs .828. Fits to description or family codes were not tuned.
+- Diagnostics after 2020 was seen: closed-form noise score .816, size-class-only simulation .828, full score .851 (2019+2020 together); without change-order quantities .908 vs .828.
+
+Numbers above use the scout's outcome rule, which had the counting mistake described next.
 
 ## Changes made for the locked test, before any sealed outcome was opened
 - **History date rule tightened.** The scout used contracts *accepted* before the letting. The package actually held was printed a median 217 days after acceptance, so that rule was too generous. Now the printed report date plus 30 days must precede the letting. Re-check on open data: 2018 .830 vs .781, 2019 .848 vs .801, 2020 .848 vs .776. Effectively unchanged.
-- Code rewritten as a package; one random seed per contract. It reproduces the open flip count exactly (357 of 2,836).
+- Code rewritten as a package; one random seed per contract. It first reproduced the scout's open flip count exactly (357 of 2,836).
+- **Counting mistake found and fixed on open data** (after `test-freeze`, before any sealed package was fetched). Quantities added later at a new price were also counted at the bid price: 4,140 items in 899 contracts. Corrected: 337 flips of 2,836. Excluding 81 contracts with under half the bid paid at bid prices: **307 of 2,755 (11.1%)**, not 12.6%. The scout report's "one in eight" and its dollar totals are superseded.
+- Corrected open-period scores, rerun vs gap: 2018 .864 vs .804; 2019 .873 vs .819; 2020 .858 vs .768. These years are no longer clean holdouts, since the fix was made after seeing them.
+- S3 target changed from 12.5% to 11.1% for the same reason.
 - Clustering by low bidder instead of by contract.
 
 ## Accidental exposures (all excluded from the sealed set)

@@ -65,3 +65,12 @@ def test_auc_ci_ece():
     p = np.r_[np.full(100, .25), np.full(100, .0)]; yy = np.r_[np.tile([1, 0, 0, 0], 25), np.zeros(100)]
     assert evaluate.ece(yy, p) == pytest.approx(0)
     b = evaluate.cluster_boot([1, 1, 2, 2], lambda k: len(k), n=20); assert set(b) == {4}
+
+
+def test_renegotiated_lines_are_not_counted_at_bid_price():
+    from truelow import pipeline
+    paid = pd.DataFrame([("j", "a", 7000., 1., 0., 1., 7000.), ("j", "a", 50., 0., 1., 1., 50.), ("j", "a", 7000., 0., .5, .5, 3500.)], columns="job code p bq co pq amt".split())
+    low = pd.DataFrame(dict(cn=["c"], job=["j"], code=["a"], low_price=[7000.]))
+    g = pipeline.at_bid_price(paid, low).iloc[0]
+    assert (g.bq, g.co, g.pq, g.amt) == (1, .5, 1.5, 10500)
+    assert pipeline.at_bid_price(paid, low, all_lines=True).iloc[0].pq == 2.5
