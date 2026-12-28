@@ -1,0 +1,20 @@
+{
+ "about": "Plain names for the items the page shows. Keyed by TxDOT item code. The official names stay in the item table on the page. No numbers here.",
+ "items": {
+  "40026001": "Bearing pads replaced", "61856002": "Crash trucks, parked", "04326033": "Stone slope cover",
+  "04007008": "Asphalt cut and restored", "01617002": "Compost topsoil", "04967004": "Old structures removed", "04647003": "18-inch drain pipe", "07307019": "Full-width mowing",
+  "05026001": "Barricades and signs", "05066041": "Erosion logs, installed", "05066043": "Erosion logs, removed", "06806011": "Traffic signals upgraded",
+  "01686001": "Plant watering", "05066020": "Site exits, installed", "30766003": "Asphalt base mix", "05066024": "Site exits, removed",
+  "61856005": "Crash trucks, moving", "05126033": "Concrete barrier, moved", "05106003": "Portable traffic signals", "60016002": "Message signs",
+  "72516001": "Buried utilities located", "01326019": "Soil fill", "01606003": "Topsoil",
+  "60016001": "Message signs", "06686076": "Wide white road lines", "06776007": "Old road lines removed", "60276003": "Conduit prepared",
+  "04036001": "Temporary shoring", "03166419": "Seal coat asphalt", "04596001": "Stone baskets",
+  "05126001": "Concrete barrier, supplied", "06626047": "Work-zone lines removed", "06626059": "Lane buttons removed", "05146660": "Permanent barrier",
+  "03606006": "Concrete pavement", "05126025": "Concrete barrier, moved", "05086001": "Detours built", "01056002": "Old pavement removed",
+  "30896003": "Asphalt emulsion", "30776058": "Fine asphalt mix", "30766005": "Asphalt base mix", "03516027": "Pavement repair", "05066040": "Erosion logs, installed",
+  "01616017": "Compost topsoil", "04326045": "Concrete mow strip", "05436020": "Cable barrier ends"
+ },
+ "units": {"EA": "", "DAY": "days", "CY": "cu yd", "LF": "ft", "SY": "sq yd", "SF": "sq ft", "TON": "tons", "GAL": "gal", "MO": "months", "MG": "thousand gal", "TGL": "thousand gal", "CYC": "rounds", "HR": "hours", "STA": "stations", "LS": "lump sum"},
+ "keep_upper": ["MB", "LLC", "LLP", "SCR", "SB", "SER", "CK", "RK", "FNH", "SICE", "E-Z", "INC.", "INC", "L.", "A.", "J."],
+ "legal": [", INC.", " INC", ", LLC", " LLC", ", LLP", ", LTD.", " LTD.", ", L.P."]
+}

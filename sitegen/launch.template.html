@@ -1,0 +1,109 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../site/style.css">
+<!-- LinkedIn picture (?still) and video frames (seek(seconds)). Same data and lanes as the page. -->
+<style>
+body{width:1080px;height:1350px;overflow:hidden;background:#fff;position:relative}
+.still body{width:1200px;height:1500px}
+#flood{position:absolute;inset:0;background:var(--pink);transform-origin:bottom}
+#stage{position:absolute;inset:0}
+h1{position:absolute;left:56px;right:40px;top:52px;font-size:89px;letter-spacing:-.032em;line-height:.99}
+#sub{position:absolute;left:56px;right:56px;top:272px;font-size:39px;line-height:1.22;font-weight:700}
+#road{position:absolute;left:0;right:0;top:412px;height:500px;background:var(--road);color:#fff;overflow:hidden}
+#road::before,#road::after{content:"";position:absolute;left:0;right:0;height:5px;background:#fff;z-index:9}
+#road::before{top:6px}#road::after{bottom:6px}
+.d{position:absolute;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,rgb(255 255 255/.62) 0 50px,transparent 50px 92px)}
+.r{position:absolute;left:0;right:0;height:160px;top:10px;padding:0 56px;color:var(--dim)}
+.r .bg{position:absolute;inset:2px 0 2px;background:var(--road)}
+.r .rk,.r .n,.r .s,.r .t{position:absolute}
+.r .rk{left:56px;top:24px;font-weight:800;font-size:66px;line-height:1}
+.r .n{left:128px;top:23px;font-size:40px;line-height:1.1;font-weight:700;white-space:nowrap}
+.r .n em{font-style:normal;font-size:27px;border:3px solid currentColor;padding:1px 10px 3px;margin-left:16px;vertical-align:4px}
+.r .s{right:56px;top:20px;font-size:46px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.r .t{left:128px;right:56px;top:84px;height:52px;border-left:8px solid currentColor}
+.r .t i{position:absolute;left:0;top:13px;height:26px;background:currentColor;opacity:.75}
+.r .t span{position:absolute;top:0;line-height:52px;font-size:36px;font-weight:700;padding-left:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r.w{color:#fff}.r.w .t i{opacity:1}
+.r.took{color:var(--ink)}
+#low{position:absolute;left:56px;right:56px;top:948px;height:250px}
+#lt{font-size:44px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+#pads{display:flex;gap:10px;margin-top:22px}
+#pads i{flex:1;height:120px;background:var(--ink);position:relative}
+#pads i.off{background:transparent!important;box-shadow:inset 0 0 0 4px var(--ink)}
+#heap{position:absolute;left:0;right:0;top:74px;height:200px;width:968px}
+#foot{position:absolute;left:56px;right:56px;bottom:34px;display:flex;justify-content:space-between;font-size:29px;font-weight:700}
+#foot b{font-weight:800}
+</style>
+<body><div id="flood"></div><div id="stage">
+<h1 id="h">The lowest highway bid doesn't always stay lowest</h1><p id="sub"></p>
+<div id="road"></div>
+<div id="low"><p id="lt"></p><div id="pads"></div><canvas id="heap" width="968" height="200"></canvas></div>
+<p id="foot"><b>True Low</b><span>{{g_county}} County, Texas. Prices held fixed.</span></p></div>
+<script type="module">
+import { rng, drawQuantities, totals } from "../site/replay.js";
+const a = (await (await fetch("../site/auctions.json")).json()).auctions[0], $ = (i) => document.getElementById(i);
+const usd = (x) => "$" + Math.abs(Math.round(x)).toLocaleString("en-US"), clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const u = rng(1), lead = [], draws = []; let flips = 0;
+for (let n = 0; n < 4000; n++) { const q = drawQuantities(a, u), t = totals(a, q, "rest_expected"), l = Math.min(...t.slice(1)) - t[0]; lead.push(l); if (l < 0) flips++; if (draws.length < 60) draws.push(t); }
+const B = a.bidders.slice(0, 3), names = ["Winner", "Second bidder", "Third bidder"], bid = B.map((b) => b.bid), pad = a.items[a.top[0].item];
+const RH = 160, road = $("road");
+for (const k of [1, 2]) { const d = document.createElement("div"); d.className = "d"; d.style.top = 10 + k * RH - 2 + "px"; road.append(d); }
+const rows = B.map((b, j) => { const e = document.createElement("div"); e.className = "r" + (j ? "" : " w"); e.innerHTML = `<div class="bg"></div><span class="rk"></span><span class="n">${names[j]}</span><span class="s"></span><div class="t"><i></i><span></span></div>`; road.append(e); return e; });
+for (let k = 0; k < pad.planned; k++) $("pads").append(document.createElement("i"));
+// totals with the first few changes applied: pads one at a time, then the two smaller ones, then everything else
+const others = a.top.slice(1).map((t) => a.items[t.item]);
+const at = (cut, rest) => B.map((b, j) => b.bid - cut * pad.prices[j] + rest * (b.final - b.bid + (pad.planned - pad.final) * pad.prices[j]));
+const mix = (x, y, e) => x.map((v, j) => v + (y[j] - v) * e), scale = 420000;
+function place(t, pos) {
+  const low = Math.min(...t), o = t.map((_, j) => j).sort((x, y) => t[x] - t[y]);
+  rows.forEach((e, j) => {
+    const p = pos ? pos[j] : o.indexOf(j), r = o.indexOf(j), gap = t[j] - low, w = gap / scale * 640;
+    e.style.transform = `translateY(${p * RH}px)`; e.style.zIndex = r === 0 ? 3 : j === 0 ? 2 : 1;
+    e.classList.toggle("took", r === 0 && j > 0); e.children[0].style.background = r === 0 && j > 0 ? "var(--pink)" : "var(--road)";
+    e.children[1].textContent = r + 1; e.children[3].textContent = usd(t[j]);
+    e.children[4].children[0].style.width = w + "px"; e.children[4].children[1].style.left = w + "px"; e.children[4].children[1].textContent = r ? "+" + usd(gap) : "Lowest";
+  });
+}
+function pads(cut) { [...$("pads").children].forEach((e, k) => e.classList.toggle("off", k >= pad.planned - cut)); }
+const sorted = [...lead].sort((x, y) => x - y), lo = sorted[60], hi = sorted[3980], W = (hi - lo) / 60, first = Math.floor(lo / W), bin = (v) => Math.max(0, Math.min(61, Math.floor(v / W) - first)), top = (() => { const c = Array(62).fill(0); lead.forEach((v) => c[bin(v)]++); return Math.max(...c); })();
+function heap(n) {
+  const g = $("heap").getContext("2d"), c = Array(62).fill(0); g.clearRect(0, 0, 968, 200);
+  for (let k = 0; k < n; k++) c[bin(lead[k])]++;
+  c.forEach((v, b) => { if (!v) return; const h = Math.max(4, v / top * 190); g.fillStyle = b < -first ? "#fa4b80" : "#7c848d"; g.fillRect(b * 968 / 62 + 1, 196 - h, 968 / 62 - 2, h); });
+  g.fillStyle = "#15181c"; g.fillRect(0, 196, 968, 4);
+}
+const T = { sim: 2.6, back: 7.2, cut: 8.3, rest: 11.6, done: 12.6, end: 16 };
+// lane positions follow the order with a short lag, found by stepping from the start so any frame can be drawn alone
+const total = (s) => {
+  if (s < T.sim) return bid;
+  if (s < T.back) { const x = (s - T.sim) / .46, k = Math.floor(x), from = k ? draws[pick(k - 1)] : bid; return mix(from, draws[pick(k)], ease((x - k) * 1.5)).slice(0, 3); }
+  if (s < T.cut) return mix(draws[pick(9)].slice(0, 3), bid, ease((s - T.back) / .5));
+  if (s < T.rest) return at(ease((s - T.cut) / (T.rest - T.cut - .5)) * (pad.planned - pad.final), 0);
+  return at(pad.planned - pad.final, ease((s - T.rest) / .6));
+};
+const want = []; { let k = 0; while (want.length < 10) { const t = draws[k].slice(0, 3), f = Math.min(t[1], t[2]) < t[0]; if (want.length % 5 === 2 ? f : !f) want.push(k); k++; } }
+function pick(k) { return want[Math.min(k, 9)]; }
+window.flipFrames = want.map((k) => draws[k].slice(0, 3));
+function lanesAt(s) { let p = [0, 1, 2]; for (let x = 0; x <= s + 1e-9; x += 1 / 60) { const t = total(x), o = t.map((_, j) => j).sort((m, n) => t[m] - t[n]); p = p.map((v, j) => v + (o.indexOf(j) - v) * .2); } return p.map((v) => Math.abs(v - Math.round(v)) < .004 ? Math.round(v) : v); }
+const line = (id, x) => { if ($(id).innerHTML !== x) $(id).innerHTML = x; };
+window.LENGTH = T.end;
+window.seek = (s) => {
+  const t = total(s), cut = s < T.cut ? 0 : s < T.rest ? Math.round(ease((s - T.cut) / (T.rest - T.cut - .5)) * (pad.planned - pad.final)) : pad.planned - pad.final, sim = s >= T.sim && s < T.cut - .3;
+  place(t, lanesAt(s)); pads(cut);
+  $("pads").style.display = sim ? "none" : ""; $("heap").style.display = sim ? "" : "none";
+  const n = s < T.sim ? 0 : Math.round(4000 * clamp((s - T.sim) / 3.6) ** 2); if (sim) heap(n);
+  $("flood").style.transform = `scaleY(${s < 2 ? 1 - ease((s - 1.1) / .45) : ease((s - T.done) / .45)})`;
+  line("sub", s < T.sim ? "On bid day, the winner of this bridge job leads by " + usd(bid[1] - bid[0]) + "." : sim ? "Replay the job with amounts drawn from past jobs." : s < T.done ? "Now the real job. Fewer parts are needed than planned." : `At the amounts paid, the second bidder's prices come out ${usd(B[0].final - B[1].final)} lower.`);
+  line("lt", s < T.sim ? `The plan calls for ${pad.planned} new bearing pads.` : sim ? `Winner lost its lead in ${lead.slice(0, n).filter((v) => v < 0).length.toLocaleString("en-US")} of ${n.toLocaleString("en-US")} replays` : s < T.done ? `Pads used: ${pad.planned - cut} of ${pad.planned}` : `Only ${pad.final} of ${pad.planned} planned pads were used.`);
+};
+if (location.search === "?still") {
+  document.documentElement.classList.add("still");
+  const css = document.createElement("style"); css.textContent = `.still h1{font-size:98px;top:46px;left:60px}.still #sub{top:262px;left:60px;right:60px;font-size:42px}.still #low{display:none}.still #road{display:none}.still #foot{left:60px;right:60px;bottom:32px;font-size:33px}.still .cap{position:absolute;left:60px;right:60px;font-size:41px;font-weight:700;line-height:1.15}.still .road2{position:absolute;left:0;right:0;height:340px;background:var(--road);overflow:hidden}.still .road2::before,.still .road2::after{content:"";position:absolute;left:0;right:0;height:5px;background:#fff;z-index:9}.still .road2::before{top:6px}.still .road2::after{bottom:6px}.still .r .rk{left:60px}.still .r .n,.still .r .t{left:136px}.still .r .s{right:60px}.still #big{position:absolute;left:60px;right:60px;top:1222px}.still #big #lt{font-size:43px}.still #pads{margin-top:18px}.still #pads i{height:76px}`; document.head.append(css);
+  $("flood").style.transform = "none"; const S = $("stage");
+  const block = (y, cap, t, order) => { const c = document.createElement("p"); c.className = "cap"; c.style.top = y + "px"; c.innerHTML = cap; const r = document.createElement("div"); r.className = "road2"; r.style.top = y + 62 + "px"; place(t, order); rows.slice(0, 2).forEach((e) => r.append(e.cloneNode(true))); const d = document.createElement("div"); d.className = "d"; d.style.top = 10 + RH - 2 + "px"; r.append(d); S.append(c, r); };
+  $("sub").textContent = "In about one in {{one_in}} finished Texas contracts, the winner's prices no longer come out lowest.";
+  block(388, "Bid day: the winner leads by " + usd(bid[1] - bid[0]), bid, [0, 1, 2]);
+  block(802, "At the amounts paid: second place is " + usd(B[0].final - B[1].final) + " lower", B.map((b) => b.final), [1, 0, 2]);
+  const big = document.createElement("div"); big.id = "big"; big.append($("lt"), $("pads")); S.append(big);
+  $("lt").textContent = `Only ${pad.final} of ${pad.planned} planned bridge pads were used.`; pads(pad.planned - pad.final);
+} else seek(0);
+await document.fonts.ready; window.READY = true;
+</script></body>

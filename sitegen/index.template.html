@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>True Low: replay a Texas highway auction</title>
+<meta name="description" content="Texas gives highway jobs to the lowest bid. In about one in {{one_in}} finished contracts, the winner's prices would not have come out lowest at the amounts later paid. Pick a real contract and replay it.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://fishman2341.github.io/true-low/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fishman2341.github.io/true-low/">
+<meta property="og:title" content="The lowest highway bid doesn't always stay lowest">
+<meta property="og:description" content="Pick a real Texas road contract, replay the job, and see whether the winner stays lowest.">
+<meta property="og:image" content="https://fishman2341.github.io/true-low/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two rankings of the same five bidders on a bridge job in {{g_county}} County, drawn as lanes on a road. On bid day the low bidder leads by {{g_gap}}. At the amounts paid, the second bidder is {{g_end}} lower.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/barlow-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the auction</a>
+<main>
+<section class="hero" id="hero" aria-labelledby="h1">
+<div class="sky">
+<header class="wrap top"><a class="name" href="#hero">True Low</a>
+<nav aria-label="Main"><a href="#test">Tests</a><a href="#limits">Limits</a><a href="#december">December</a><a href="{{repo}}">Code</a></nav></header>
+<div class="wrap say">
+<h1 id="h1">The lowest highway bid doesn't always stay lowest</h1>
+<p>Texas gives road jobs to the lowest bid. Bidders set a price per item, then the amounts change on site. Keep the prices as bid, and in about one in {{one_in}} finished contracts the winner no longer comes out lowest.</p>
+</div>
+<div class="wrap choose">
+<p class="hand">{{Hand}} real contracts, picked by hand. {{Flipped}} flipped. The true rate is about one in {{one_in}}.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Contract, by county">{{tabs}}</div>
+<label class="pick"><span>Contract</span><select id="pick">{{options}}</select></label>
+<div class="job" id="play" tabindex="-1">
+<p id="job"><b>{{g_work}}, {{g_county}} County.</b> Opened {{g_let}}, {{g_bidders}} bidders, {{g_items}} items.</p>
+<div class="steps" id="steps" role="group" aria-label="Show"><button type="button" data-s="bid" aria-pressed="true">Bid day</button><button type="button" data-s="sim" aria-pressed="false">Replays</button><button type="button" data-s="real" aria-pressed="false">What happened</button></div>
+</div>
+</div>
+</div>
+
+<div class="road"><div class="wrap">
+<ol class="lanes" id="lanes" style="--n:{{g_n}}" aria-label="Bidders, lowest total first">{{lanes}}</ol>
+</div></div>
+
+<div class="wrap under">
+<div class="act">
+<button type="button" class="go" id="go">Replay the job</button>
+<p class="told" id="told" role="status">Each bar shows how far a bid is above the lowest.</p>
+<noscript><p>At the amounts paid, the second bidder's prices came to {{g_f1}} and the low bidder's to {{g_f0}}. The replay needs JavaScript. The rest of the page does not.</p></noscript>
+</div>
+<div class="amounts">
+<h2 class="mini" id="h-a">Items that moved the race most</h2>
+<table id="items" aria-labelledby="h-a"><thead><tr><th scope="col">Item</th><th scope="col" class="qbar"><span class="vh">Amount against plan</span></th><th scope="col" class="num">Amount</th><th scope="col" class="num">Effect on lead</th></tr></thead><tbody></tbody></table>
+</div>
+<div class="heap">
+<h2 class="mini" id="h-p">Winner's lead in {{draws}} replays</h2>
+<div class="pile" id="pile" role="img" aria-labelledby="h-p"><canvas id="canvas"></canvas><span class="mark" id="mark" hidden><b>This job</b></span></div>
+<p class="ends" id="ends"><span>Winner loses</span><span>Winner stays lowest</span></p>
+</div>
+<details class="all" id="all"><summary>Every listed item and price for this contract</summary><div class="scroll" tabindex="0" role="region" aria-label="Items and prices"><table id="full"></table></div><p class="soft" id="fullnote"></p></details>
+</div>
+</section>
+
+<section class="band" aria-labelledby="h-g"><div class="wrap two">
+<div>
+<h2 id="h-g">{{g_Cut}} rubber pads changed the order on a bridge job</h2>
+<p>In {{g_county}} County the low bid was {{g_low}}. The next was {{g_second}}, a gap of {{g_gap}}.</p>
+<p>The plan called for {{g_planned}} new bearing pads, the blocks a bridge beam rests on. The low bidder asked {{g_p0}} for each and the runner-up asked {{g_p1}}. That {{g_adv}} difference helped the low bidder {{g_planned}} times over.</p>
+<p>Only {{g_paid}} pads were paid for. The other {{g_cut}} took {{g_lost}} of the lead with them. Two smaller changes gave back {{g_back}}. At the amounts paid, the runner-up's prices come out {{g_end}} lower, about {{g_share}} of the job.</p>
+<p>On bid day the full model gave this contract a {{g_chance}} chance of flipping. We chose it afterwards because it is easy to follow.</p>
+</div>
+<figure>
+<h3 id="c-g">The low bidder's lead over the runner-up</h3>
+<table class="chart steps-chart" aria-labelledby="c-g"><thead class="vh"><tr><th scope="col">Step</th><th scope="col">Chart</th><th scope="col">Dollars</th></tr></thead><tbody>{{g_chart}}</tbody></table>
+</figure>
+</div></section>
+
+<section class="band grey" id="test" aria-labelledby="h-t"><div class="wrap">
+<div class="two head">
+<h2 id="h-t">Two tests on jobs it had never seen</h2>
+<div>
+<p>We saved {{forecasts}} forecasts first. Only then did we open the files showing what was built.</p>
+<p class="big">Shown one contract that flipped and one that did not, True Low picks the right one {{s0}} of the time in the first test and {{s1}} in the second.</p>
+<p>Judging by the winning gap alone gets {{w0}} and {{w1}}. Both tests passed every mark we had set.</p>
+</div>
+</div>
+<div class="pair">{{tests}}</div>
+<div class="two foot">
+<div><h3>One formula gets nearly as good a score</h3><p>Divide the winner's lead by the usual swing in the items where prices differ. That gets {{q0}} and {{q1}}. Across both tests the full replay is ahead by {{f_lead}} points (likely range {{f_lo}} to {{f_hi}}). Most of the value is in the record of past amounts, not in the simulation. We tried the formula only after the tests.</p></div>
+<div><h3>Small print on the tests</h3><p>The project's locked script ran the first test once. A separate audit inside the project ran the second, on the same frozen code. We later fixed two faults in the file reader, and the charts use the corrected counts. As first run, the scores were {{rs0}} against {{rw0}} for the gap, then {{rs1}} against {{rw1}}. Corrected, they are {{cs0}} against {{cw0}}, then {{cs1}} against {{cw1}}. The lead over the gap is likely {{lead_lo0}} to {{lead_hi0}} points in the first test and {{lead_lo1}} to {{lead_hi1}} in the second.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="limits" aria-labelledby="h-l"><div class="wrap">
+<div class="two head">
+<h2 id="h-l">What this does not show</h2>
+<div><p class="big">A flip is not evidence of a wrong award, an unbalanced bid or improper bidding. It comes from changed amounts and ordinary pricing.</p>
+<p>The state reviews bids itself. This score plays no part in that.</p></div>
+</div>
+<div class="two">
+<figure>
+<h3 id="c-w">The flip rate runs from {{ways_lo}} to {{ways_hi}}, depending on how you count</h3>
+<table class="chart ways" aria-labelledby="c-w"><thead><tr><th scope="col">How paid amounts are counted</th><th scope="col" class="axis"><span>0%</span><span>16%</span></th><th scope="col" class="num"><i class="k"></i>2021–22</th><th scope="col" class="num"><i class="k later"></i>2023–24</th></tr></thead><tbody>{{ways}}</tbody></table>
+</figure>
+<dl class="limits">
+<div><dt>Prices are held fixed</dt><dd>A different list of amounts would have drawn different bids. So this does not show that another bidder would have cost less.</dd></div>
+<div><dt>The money is small</dt><dd>The typical (median) gap in a flip is about {{med0}} in the first test and {{med1}} in the second, or {{medp0}} and {{medp1}} of the job. All flips together come to {{all0}} of the dollars paid.</dd></div>
+<div><dt>Only finished Texas jobs count</dt><dd>When we checked, {{done0}} of the 2021–22 contracts were finished and {{done1}} of the 2023–24 ones. The larger jobs take longer.</dd></div>
+<div><dt>The idea is not new</dt><dd>Hyari, Tarawneh and Katkhuda (2016) used past changes in amounts to ask who is truly lowest. We have read only the abstract. A 2022 <a href="https://www.michigan.gov/mdot/-/media/Project/Websites/MDOT/Programs/Research-Administration/Final-Reports/SPR-1717-Report.pdf">Michigan DOT report</a> draws new amounts from past changes and ranks the bids again. This project adds a rate measured on {{contracts}} finished contracts and two sealed tests.</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="band grey" id="december" aria-labelledby="h-d"><div class="wrap">
+<div class="two head">
+<h2 id="h-d">{{jobs}} jobs bid in December 2026</h2>
+<div><p>Texas opened these bids on {{dec}}. Each job is in the group its forecast puts it in, next to how often past contracts in that group flipped. Nobody knows these outcomes yet. They take one to several years.</p>
+<p>We show groups because the middle forecasts ran too high. Contracts given about {{said1}} flipped {{got1}} of the time, and those given about {{said2}} flipped {{got2}}. We chose the cut points after the tests.</p></div>
+</div>
+<div class="groups">{{groups}}</div>
+<div class="notes soft"><p>Gap is the distance from the low bid to the second bid. {{single}} more jobs had one bidder and are not scored. A low bid is not an award, so company names are left out.</p>
+<p id="n1">1. The item prices we have do not add up to the published totals.</p><p id="n2">2. Only {{thin}} of this job's estimated dollars are in kinds of items with a past record.</p></div>
+</div></section>
+
+<section class="band" id="method" aria-labelledby="h-m"><div class="wrap">
+<h2 id="h-m">Method, code and data</h2>
+<div class="cols">
+<div><h3>How a forecast is made</h3><p>Take the bids as opened. For each item, draw an amount from what happened to that item on earlier finished jobs. Add up every bidder's total again. Do this {{draws}} times and count how often the low bidder loses the lead. It needs everyone's prices, so it only works once bids are open.</p><p>The auction on this page runs in your browser on at most 40 items per contract. It lands within three points of the full model on all {{hand}}.</p></div>
+<div><h3>How a flip is counted</h3><p>Multiply every bidder's prices by the amounts paid at the winner's bid price. If a rival's total is lower, the contract flipped. That is {{flips}} of {{contracts}} contracts let in 2021–2024, or {{rate}} (likely range {{rate_lo}} to {{rate_hi}}). Items added after the award are left out for everyone.</p><p><a href="{{repo}}/blob/main/PREREG.md">What we fixed before the tests</a><br><a href="{{repo}}/blob/main/AMENDMENTS.md">What changed after them</a><br><a href="{{repo}}/blob/main/RESEARCH_LEDGER.md">Everything we tried</a></p></div>
+<div><h3>Data and terms</h3><p>Data: Texas Department of Transportation, retrieved {{retrieved}}. The department is not affiliated with this project and does not endorse it. Bid records are public. Its site states no open licence, so we do not re-host its files. <a href="{{repo}}/blob/main/TERMS.md">Terms</a></p><p><a href="{{repo}}">Code on GitHub</a>, MIT licence.</p></div>
+<div><h3>Who made it</h3><p>AI agents did the research and the coding, under the direction of the owner, <a href="https://github.com/FishMan2341">FishMan2341</a>. "We" on this page means the owner and those agents. The code, the forecasts and the results are public so that anyone can check them.</p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><b>True Low</b><span>Data: Texas Department of Transportation. Not affiliated with or endorsed by it.</span><span>Typeface: <a href="fonts/Barlow-OFL.txt">Barlow, open licence</a></span></div></footer>
+</body>
+</html>
