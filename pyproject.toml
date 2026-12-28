@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truelow"
+version = "0.1.0"
+description = "Re-run a unit-price auction at plausible final quantities: how often does the low bidder stay low?"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["numpy", "pandas", "pyarrow", "scipy", "scikit-learn", "pymupdf", "requests", "truststore"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["truelow"]
