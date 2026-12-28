@@ -1,6 +1,6 @@
 """Build the website from web/*.json. Every number on the page comes through here; none is typed into the template.
 
-python sitegen/build.py          write site/index.html, site/auctions.json, site/replay.js
+python sitegen/build.py          write site/index.html (the short page), site/details/index.html, site/auctions.json, site/replay.js
 python sitegen/build.py --check  fail if any of them is out of date
 python sitegen/build.py --share  also write work/share.html and work/launch.html (pictures and video)"""
 import datetime as dt, html, json, re, sys
@@ -12,6 +12,7 @@ REPO = "https://github.com/FishMan2341/true-low"
 load = lambda p: json.loads((R / p).read_text(encoding="utf8"))
 esc = html.escape
 DASH = "\u2013"
+LINE = "The cheapest road bid doesn't always stay the cheapest."
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 
 
@@ -183,7 +184,23 @@ def values():
         med0=f'${round(m0["median"], -3):,.0f}', med1=f'${round(m1["median"], -3):,.0f}', medp0=f'{m0["median_percent"]:.1f}%', medp1=f'{m1["median_percent"]:.1f}%', all0=pct(m0["share_of_dollars_paid"], 1), done0=pct(T[0]["finished_share"]), done1=pct(T[1]["finished_share"]),
         groups=groups, jobs=len(D["contracts"]), dec=f"{dt.date.fromisoformat(dates[0]).day}{DASH}{day(dates[-1])}", said1=pct(mid[0]["said"]), got1=pct(mid[0]["happened"]), said2=pct(mid[1]["said"]), got2=pct(mid[1]["happened"]), single=WORDS[len(D["not_scored"])].capitalize(), thin=pct(thin[0]["history_share"]),
         forecasts=f'{sum(t["forecasts"] for t in T):,}', retrieved=day(load("web/auctions.json")["retrieved"]))
+    v |= front(v, low, riv, pads, H, D)
     return {k: str(x) for k, x in v.items()}
+
+
+def front(v, low, riv, pads, H, D):
+    """What the short page needs: the bridge job at both sets of amounts, the big number, and how often each group flipped."""
+    planned, paid = int(pads["planned"]), int(pads["final"])
+    groups = {g["name"]: fixed(100 * g["flips"] / g["contracts"], 0) for g in D["groups"]}
+    told_plan = f"The plan for this bridge had {planned} rubber pads. Add up every part, and the winner is {v['g_gap']} cheaper."
+    told_real = f"Texas paid for only {paid} pads. Now second place's prices add up to {v['g_end']} less. Two smaller changes count too."
+    play = dict(plan=dict(pads=planned, totals=[round(low["bid"]), round(riv["bid"])], told=told_plan), real=dict(pads=paid, totals=[round(low["final"]), round(riv["final"])], told=told_real))
+    n = round(1 / H["rate"])
+    return dict(line=LINE, f_planned=planned, told_plan=told_plan, told_real=told_real, play=json.dumps(play), pads="<i></i>" * planned, asks="<i>?</i>" * planned,
+                one_in_digit=n, eight='<i class="hit"></i>' + "<i></i>" * (n - 1), safe=groups["low"], shaky=groups["high"],
+                story=f"In about 1 in {n} finished Texas road jobs, the winner was no longer the cheapest once the real amounts were used.",
+                photo_alt="One huge concrete pillar for a new highway stands alone, with no road on it yet. Behind it are two-story houses.",
+                share_alt=f"A huge concrete pillar for a new highway stands alone beside houses. The words next to it say: {LINE}")
 
 
 def fill(name, v):
@@ -191,7 +208,9 @@ def fill(name, v):
 
 
 def render():
-    return {"site/index.html": fill("index.template.html", values()),
+    v = values()
+    return {"site/index.html": fill("index.template.html", v),
+            "site/details/index.html": fill("details.template.html", v),
             "site/auctions.json": json.dumps(auctions(load("sitegen/plain.json")), ensure_ascii=False, separators=(",", ":")) + "\n",
             "site/replay.js": (R / "web/replay.mjs").read_text(encoding="utf8")}
 

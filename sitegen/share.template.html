@@ -1,26 +1,10 @@
-<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../site/style.css">
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../site/front.css">
+<!-- The link preview, 1200x630. Same line and picture as the first screen. -->
 <style>
-body{width:1200px;height:630px;overflow:hidden;background:var(--pink)}
-h1{font-size:67px;padding:26px 52px 0;letter-spacing:-.03em;line-height:1}
-.road{position:absolute;left:0;right:0;top:178px;padding-block:9px}
-.road .cap{font-weight:800;font-size:25px;padding:0 52px}
-.row{display:grid;grid-template-columns:50px 470px 1fr;align-items:center;height:61px;padding-inline:52px;font-size:30px;color:var(--dim);border-top:3px dashed rgb(255 255 255/.5)}
-.row b{font-size:36px;font-weight:800}
-.row.low{color:#fff;font-weight:700}
-.row.took{background:var(--pink);color:var(--ink);font-weight:800;border-top:0}
-.t{position:relative;height:100%;border-left:6px solid currentColor;display:flex;align-items:center;gap:14px}
-.t i{height:22px;background:currentColor}.t span{padding-left:14px}.t i+span{padding-left:0}
-.sets{display:grid;grid-template-columns:1fr}
-.lab{font-weight:800;font-size:25px;height:44px;display:flex;align-items:center;padding-inline:52px;background:#fff;color:var(--ink)}
-.end{position:absolute;left:52px;right:52px;bottom:22px;display:flex;justify-content:space-between;font-size:25px;font-weight:700}
-.end b{font-weight:800}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:var(--night);color:#fff}
+img{position:absolute;right:0;top:0;width:760px;height:630px;object-fit:cover;object-position:50% 4%;filter:brightness(1.22) contrast(1.14)}
+.shade{position:absolute;inset:0;background:linear-gradient(to right,var(--night) 38%,rgb(28 31 35/.6) 54%,transparent 74%)}
+h1{position:absolute;left:56px;top:128px;width:660px;font-size:88px;max-width:none;margin:0}
+.name{position:absolute;left:56px;top:48px;font-size:32px}
 </style>
-<h1>The lowest highway bid<br>doesn't always stay lowest</h1>
-<div class="road"><div class="lab">Bid day</div>
-<div class="row low" style="border:0"><b>1</b><span>Winning bidder</span><span class="t"><span>{{g_low}}</span></span></div>
-<div class="row"><b>2</b><span>Second bidder</span><span class="t"><i style="width:52px"></i><span>{{g_second}}, or {{g_gap}} more</span></span></div>
-<div class="lab">At the amounts paid</div>
-<div class="row took"><b>1</b><span>Second bidder</span><span class="t"><span>{{g_f1}}</span></span></div>
-<div class="row low"><b>2</b><span>Winning bidder</span><span class="t"><i style="width:30px"></i><span>{{g_f0}}, or {{g_end}} more</span></span></div>
-</div>
-<div class="end"><b>True Low</b><span>Bridge maintenance, {{g_county}} County, Texas. Prices held fixed.</span></div>
+<img src="../site/img/pillar.jpg" alt=""><div class="shade"></div><p class="name">True Low</p><h1>{{line}}</h1>

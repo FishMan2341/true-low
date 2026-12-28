@@ -3,142 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>True Low: replay a Texas highway auction</title>
-<meta name="description" content="Texas gives highway jobs to the lowest bid. In about one in eight finished contracts, the winner's prices would not have come out lowest at the amounts later paid. Pick a real contract and replay it.">
-<meta name="theme-color" content="#ffffff">
+<title>True Low: The cheapest road bid doesn't always stay the cheapest.</title>
+<meta name="description" content="In about 1 in 8 finished Texas road jobs, the winner was no longer the cheapest once the real amounts were used.">
+<meta name="theme-color" content="#1c1f23">
+<script>document.documentElement.classList.add("js");/^#(play|test|limits|december|method|n1|n2)$/.test(location.hash)&&location.replace("details/"+location.hash)</script>
 <link rel="canonical" href="https://fishman2341.github.io/true-low/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fishman2341.github.io/true-low/">
-<meta property="og:title" content="The lowest highway bid doesn't always stay lowest">
-<meta property="og:description" content="Pick a real Texas road contract, replay the job, and see whether the winner stays lowest.">
+<meta property="og:title" content="The cheapest road bid doesn't always stay the cheapest.">
+<meta property="og:description" content="In about 1 in 8 finished Texas road jobs, the winner was no longer the cheapest once the real amounts were used.">
 <meta property="og:image" content="https://fishman2341.github.io/true-low/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Two rankings of the same five bidders on a bridge job in Grayson County, drawn as lanes on a road. On bid day the low bidder leads by $13,800. At the amounts paid, the second bidder is $8,050 lower.">
+<meta property="og:image:alt" content="A huge concrete pillar for a new highway stands alone beside houses. The words next to it say: The cheapest road bid doesn't always stay the cheapest.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/barlow-extrabold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js")</script>
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="front.css">
+<script type="module" src="front.js"></script>
 </head>
 <body>
-<a class="skip" href="#play">Skip to the auction</a>
+<header class="hero">
+<picture>
+<source type="image/webp" srcset="img/pillar-900.webp 900w, img/pillar-1500.webp 1500w, img/pillar-2224.webp 2224w" sizes="(orientation:portrait) 115vw, 75vw">
+<img src="img/pillar.jpg" width="1200" height="1573" fetchpriority="high" alt="One huge concrete pillar for a new highway stands alone, with no road on it yet. Behind it are two-story houses.">
+</picture>
+<div class="wrap">
+<p class="name">True Low</p>
+<h1>The cheapest road bid doesn't always stay the cheapest.</h1>
+<a class="cue" href="#how">Scroll</a>
+</div>
+</header>
 <main>
-<section class="hero" id="hero" aria-labelledby="h1">
-<div class="sky">
-<header class="wrap top"><a class="name" href="#hero">True Low</a>
-<nav aria-label="Main"><a href="#test">Tests</a><a href="#limits">Limits</a><a href="#december">December</a><a href="https://github.com/FishMan2341/true-low">Code</a></nav></header>
-<div class="wrap say">
-<h1 id="h1">The lowest highway bid doesn't always stay lowest</h1>
-<p>Texas gives road jobs to the lowest bid. Bidders set a price per item, then the amounts change on site. Keep the prices as bid, and in about one in eight finished contracts the winner no longer comes out lowest.</p>
+<section class="white" id="how" aria-labelledby="h-how"><div class="wrap">
+<h2 id="h-how">The lowest total wins the job.</h2>
+<p class="lead">Texas lists the parts a road job needs. Builders put a price on each part.</p>
 </div>
-<div class="wrap choose">
-<p class="hand">Twelve real contracts, picked by hand. Seven flipped. The true rate is about one in eight.</p>
-<div class="tabs" id="tabs" role="group" aria-label="Contract, by county"><button type="button" data-i="0" aria-pressed="true">Grayson</button><button type="button" data-i="1" aria-pressed="false">Ellis</button><button type="button" data-i="2" aria-pressed="false">Hidalgo</button><button type="button" data-i="3" aria-pressed="false">Fannin</button><button type="button" data-i="4" aria-pressed="false">Atascosa</button><button type="button" data-i="5" aria-pressed="false">Travis</button><button type="button" data-i="6" aria-pressed="false">San Patricio</button><button type="button" data-i="7" aria-pressed="false">Kerr</button><button type="button" data-i="8" aria-pressed="false">Jefferson</button><button type="button" data-i="9" aria-pressed="false">Brazoria</button><button type="button" data-i="10" aria-pressed="false">Deaf Smith</button><button type="button" data-i="11" aria-pressed="false">Dallas</button></div>
-<label class="pick"><span>Contract</span><select id="pick"><option value="0">Grayson: bridge maintenance</option><option value="1">Ellis: rehabilitate existing roadway</option><option value="2">Hidalgo: advanced traffic management system connection</option><option value="3">Fannin: bridge replacement</option><option value="4">Atascosa: rehabilitate existing roadway</option><option value="5">Travis: hazard elimination &amp; safety</option><option value="6">San Patricio: traffic signal improvements</option><option value="7">Kerr: bridge replacement</option><option value="8">Jefferson: hazard elimination &amp; safety</option><option value="9">Brazoria: construct bridge</option><option value="10">Deaf Smith: rehabilitate existing roadway</option><option value="11">Dallas: install cable barriers</option></select></label>
-<div class="job" id="play" tabindex="-1">
-<p id="job"><b>Bridge maintenance, Grayson County.</b> Opened 5 December 2023, 5 bidders, 12 items.</p>
-<div class="steps" id="steps" role="group" aria-label="Show"><button type="button" data-s="bid" aria-pressed="true">Bid day</button><button type="button" data-s="sim" aria-pressed="false">Replays</button><button type="button" data-s="real" aria-pressed="false">What happened</button></div>
-</div>
-</div>
-</div>
-
-<div class="road"><div class="wrap">
-<ol class="lanes" id="lanes" style="--n:5" aria-label="Bidders, lowest total first"><li class="lane low first" style="--y:0"><span class="rank">1</span><span class="who"><span>MB Western Industrial Contracting</span></span><span class="track"><i class="bar" style="transform:scaleX(0.0000)"></i><span class="gap" style="left:0.00%">Lowest</span></span><span class="sum">$851,850</span></li><li class="lane" style="--y:1"><span class="rank">2</span><span class="who"><span>Built Right Construction of Oklahoma</span></span><span class="track"><i class="bar" style="transform:scaleX(0.0272)"></i><span class="gap" style="left:2.72%">+$13,800</span></span><span class="sum">$865,650</span></li><li class="lane" style="--y:2"><span class="rank">3</span><span class="who"><span>SCR Civil Construction</span></span><span class="track"><i class="bar" style="transform:scaleX(0.6992)"></i><span class="gap" style="left:69.92%">+$354,725</span></span><span class="sum">$1,206,575</span></li><li class="lane" style="--y:3"><span class="rank">4</span><span class="who"><span>Highway 19 Construction</span></span><span class="track"><i class="bar" style="transform:scaleX(0.8657)"></i><span class="gap" style="left:86.57%">+$439,150</span></span><span class="sum">$1,291,000</span></li><li class="lane" style="--y:4"><span class="rank">5</span><span class="who"><span>Hodges and Son Construction</span></span><span class="track"><i class="bar" style="transform:scaleX(1.0000)"></i><span class="gap" style="left:100.00%">+$507,300</span></span><span class="sum">$1,359,150</span></li></ol>
+<div class="road prices"><div class="wrap">
+<p><span>Winner</span><b>13 rubber pads at $10,000 each</b></p>
+<p><span>Second place</span><b>13 rubber pads at $13,000 each</b></p>
 </div></div>
-
-<div class="wrap under">
-<div class="act">
-<button type="button" class="go" id="go">Replay the job</button>
-<p class="told" id="told" role="status">Each bar shows how far a bid is above the lowest.</p>
-<noscript><p>At the amounts paid, the second bidder's prices came to $812,200 and the low bidder's to $820,250. The replay needs JavaScript. The rest of the page does not.</p></noscript>
-</div>
-<div class="amounts">
-<h2 class="mini" id="h-a">Items that moved the race most</h2>
-<table id="items" aria-labelledby="h-a"><thead><tr><th scope="col">Item</th><th scope="col" class="qbar"><span class="vh">Amount against plan</span></th><th scope="col" class="num">Amount</th><th scope="col" class="num">Effect on lead</th></tr></thead><tbody></tbody></table>
-</div>
-<div class="heap">
-<h2 class="mini" id="h-p">Winner's lead in 4,000 replays</h2>
-<div class="pile" id="pile" role="img" aria-labelledby="h-p"><canvas id="canvas"></canvas><span class="mark" id="mark" hidden><b>This job</b></span></div>
-<p class="ends" id="ends"><span>Winner loses</span><span>Winner stays lowest</span></p>
-</div>
-<details class="all" id="all"><summary>Every listed item and price for this contract</summary><div class="scroll" tabindex="0" role="region" aria-label="Items and prices"><table id="full"></table></div><p class="soft" id="fullnote"></p></details>
-</div>
+<div class="wrap"><p class="lead">Real prices for one part of a Texas bridge job. The pads sit under the bridge.</p></div>
 </section>
 
-<section class="band" aria-labelledby="h-g"><div class="wrap two">
-<div>
-<h2 id="h-g">Eight rubber pads changed the order on a bridge job</h2>
-<p>In Grayson County the low bid was $851,850. The next was $865,650, a gap of $13,800.</p>
-<p>The plan called for 13 new bearing pads, the blocks a bridge beam rests on. The low bidder asked $10,000 for each and the runner-up asked $13,000. That $3,000 difference helped the low bidder 13 times over.</p>
-<p>Only five pads were paid for. The other eight took $24,000 of the lead with them. Two smaller changes gave back $2,150. At the amounts paid, the runner-up's prices come out $8,050 lower, about 1% of the job.</p>
-<p>On bid day the full model gave this contract a 21% chance of flipping. We chose it afterwards because it is easy to follow.</p>
+<section class="play" id="job" aria-labelledby="h-job"><div class="wrap">
+<h2 id="h-job">Then the amounts changed.</h2>
+<p class="lead" id="told" role="status">The plan for this bridge had 13 rubber pads. Add up every part, and the winner is $13,800 cheaper.</p>
+<div class="pads" id="pads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
-<figure>
-<h3 id="c-g">The low bidder's lead over the runner-up</h3>
-<table class="chart steps-chart" aria-labelledby="c-g"><thead class="vh"><tr><th scope="col">Step</th><th scope="col">Chart</th><th scope="col">Dollars</th></tr></thead><tbody><tr class="total up"><th scope="row">Lead on bid day</th><td class="plot"><div title="Lead on bid day: +$13,800"><i class="zero"></i><i class="fall" style="left:50.00%;width:46.00%"></i></div></td><td class="num">+$13,800</td></tr><tr class="down"><th scope="row">8 pads not paid for</th><td class="plot"><div title="8 pads not paid for: −$24,000"><i class="zero"></i><i class="fall" style="left:16.00%;width:80.00%"></i></div></td><td class="num">−$24,000</td></tr><tr class="up"><th scope="row">Two smaller changes</th><td class="plot"><div title="Two smaller changes: +$2,150"><i class="zero"></i><i class="fall" style="left:16.00%;width:7.17%"></i></div></td><td class="num">+$2,150</td></tr><tr class="total down"><th scope="row">Lead at the amounts paid</th><td class="plot"><div title="Lead at the amounts paid: −$8,050"><i class="zero"></i><i class="fall" style="left:23.17%;width:26.83%"></i></div></td><td class="num">−$8,050</td></tr></tbody></table>
-</figure>
+<div class="road"><div class="lanes" id="lanes">
+<div class="lane won" style="--y:0"><div class="wrap"><b>Winner</b><span>$851,850</span></div></div>
+<div class="lane" style="--y:1"><div class="wrap"><b>Second place</b><span>$865,650</span></div></div>
+</div></div>
+<div class="wrap"><button type="button" id="go">Use the real amounts</button>
+<noscript><p class="lead">Texas paid for only 5 pads. Now second place's prices add up to $8,050 less. Two smaller changes count too.</p></noscript></div>
+</section>
+
+<section class="white" id="number" aria-labelledby="h-number"><div class="wrap">
+<h2 id="h-number" class="huge">1 in 8</h2>
+<p class="lead">That is about how often the winner stopped being the cheapest. We checked 2,137 finished Texas jobs, using the bid prices and the real amounts.</p>
+</div>
+<div class="road eight" aria-hidden="true"><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="dark" id="weak" aria-labelledby="h-weak"><div class="wrap">
+<h2 id="h-weak">This doesn't mean Texas chose wrong.</h2>
+<div class="pads ask" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div>
+<p class="lead">On bid day, nobody knew the real amounts. And the other builder might have done the job differently.</p>
 </div></section>
 
-<section class="band grey" id="test" aria-labelledby="h-t"><div class="wrap">
-<div class="two head">
-<h2 id="h-t">Two tests on jobs it had never seen</h2>
-<div>
-<p>We saved 2,691 forecasts first. Only then did we open the files showing what was built.</p>
-<p class="big">Shown one contract that flipped and one that did not, True Low picks the right one 88% of the time in the first test and 85% in the second.</p>
-<p>Judging by the winning gap alone gets 81% and 75%. Both tests passed every mark we had set.</p>
-</div>
-</div>
-<div class="pair"><figure><h3>Contracts let in 2021–2022</h3><p class="soft">1,045 finished contracts, 133 flipped</p><table class="chart score"><thead><tr><th scope="col">Method</th><th scope="col" class="axis"><span>50% coin toss</span><span>100%</span></th><th scope="col" class="num">Picks right</th><th scope="col" class="num">Likely range</th></tr></thead><tbody><tr class="us"><th scope="row">True Low</th><td class="plot"><div title="True Low: 88%, likely range 85% to 91%"><i class="ci" style="left:69.28%;width:12.26%"></i><i class="dot" style="left:75.58%"></i></div></td><td class="num">88%</td><td class="num soft">85% to 91%</td></tr><tr class=""><th scope="row">One formula</th><td class="plot"><div title="One formula: 87%, likely range 83% to 90%"><i class="ci" style="left:66.26%;width:13.60%"></i><i class="dot" style="left:73.36%"></i></div></td><td class="num">87%</td><td class="num soft">83% to 90%</td></tr><tr class=""><th scope="row">Winning gap</th><td class="plot"><div title="Winning gap: 81%, likely range 77% to 85%"><i class="ci" style="left:53.70%;width:15.52%"></i><i class="dot" style="left:61.66%"></i></div></td><td class="num">81%</td><td class="num soft">77% to 85%</td></tr></tbody></table></figure><figure><h3>Contracts let in 2023–2024</h3><p class="soft">1,092 finished contracts, 130 flipped</p><table class="chart score"><thead><tr><th scope="col">Method</th><th scope="col" class="axis"><span>50% coin toss</span><span>100%</span></th><th scope="col" class="num">Picks right</th><th scope="col" class="num">Likely range</th></tr></thead><tbody><tr class="us"><th scope="row">True Low</th><td class="plot"><div title="True Low: 85%, likely range 82% to 88%"><i class="ci" style="left:64.26%;width:12.66%"></i><i class="dot" style="left:70.84%"></i></div></td><td class="num">85%</td><td class="num soft">82% to 88%</td></tr><tr class=""><th scope="row">One formula</th><td class="plot"><div title="One formula: 84%, likely range 81% to 87%"><i class="ci" style="left:61.12%;width:12.62%"></i><i class="dot" style="left:67.62%"></i></div></td><td class="num">84%</td><td class="num soft">81% to 87%</td></tr><tr class=""><th scope="row">Winning gap</th><td class="plot"><div title="Winning gap: 75%, likely range 71% to 80%"><i class="ci" style="left:42.36%;width:17.18%"></i><i class="dot" style="left:50.78%"></i></div></td><td class="num">75%</td><td class="num soft">71% to 80%</td></tr></tbody></table></figure></div>
-<div class="two foot">
-<div><h3>One formula gets nearly as good a score</h3><p>Divide the winner's lead by the usual swing in the items where prices differ. That gets 87% and 84%. Across both tests the full replay is ahead by 1.4 points (likely range 0.6 to 2.2). Most of the value is in the record of past amounts, not in the simulation. We tried the formula only after the tests.</p></div>
-<div><h3>Small print on the tests</h3><p>The project's locked script ran the first test once. A separate audit inside the project ran the second, on the same frozen code. We later fixed two faults in the file reader, and the charts use the corrected counts. As first run, the scores were 88.0% against 81.0% for the gap, then 85.3% against 75.6%. Corrected, they are 87.8% against 80.8%, then 85.4% against 75.4%. The lead over the gap is likely 4 to 10 points in the first test and 7 to 13 in the second.</p></div>
-</div>
-</div></section>
-
-<section class="band" id="limits" aria-labelledby="h-l"><div class="wrap">
-<div class="two head">
-<h2 id="h-l">What this does not show</h2>
-<div><p class="big">A flip is not evidence of a wrong award, an unbalanced bid or improper bidding. It comes from changed amounts and ordinary pricing.</p>
-<p>The state reviews bids itself. This score plays no part in that.</p></div>
-</div>
-<div class="two">
-<figure>
-<h3 id="c-w">The flip rate runs from 7.4% to 13.4%, depending on how you count</h3>
-<table class="chart ways" aria-labelledby="c-w"><thead><tr><th scope="col">How paid amounts are counted</th><th scope="col" class="axis"><span>0%</span><span>16%</span></th><th scope="col" class="num"><i class="k"></i>2021–22</th><th scope="col" class="num"><i class="k later"></i>2023–24</th></tr></thead><tbody><tr class=""><th scope="row">Every line for the item, any price</th><td class="plot"><div title="Every line for the item, any price: 13.4% and 12.0%"><i class="dot later" style="left:75.25%"></i><i class="dot" style="left:83.94%"></i></div></td><td class="num">13.4%</td><td class="num soft">12.0%</td></tr><tr class="us"><th scope="row">Paid at the bid price (used here)</th><td class="plot"><div title="Paid at the bid price (used here): 12.7% and 11.9%"><i class="dot later" style="left:74.37%"></i><i class="dot" style="left:79.56%"></i></div></td><td class="num">12.7%</td><td class="num soft">11.9%</td></tr><tr class=""><th scope="row">Lump-sum items kept as planned</th><td class="plot"><div title="Lump-sum items kept as planned: 12.5% and 11.8%"><i class="dot later" style="left:73.81%"></i><i class="dot" style="left:78.25%"></i></div></td><td class="num">12.5%</td><td class="num soft">11.8%</td></tr><tr class=""><th scope="row">Plus the same item at a new price</th><td class="plot"><div title="Plus the same item at a new price: 12.5% and 11.7%"><i class="dot later" style="left:73.00%"></i><i class="dot" style="left:78.19%"></i></div></td><td class="num">12.5%</td><td class="num soft">11.7%</td></tr><tr class=""><th scope="row">Deleted items kept as planned</th><td class="plot"><div title="Deleted items kept as planned: 11.1% and 10.1%"><i class="dot later" style="left:63.25%"></i><i class="dot" style="left:69.56%"></i></div></td><td class="num">11.1%</td><td class="num soft">10.1%</td></tr><tr class=""><th scope="row">Watering, erosion control and crash trucks left out</th><td class="plot"><div title="Watering, erosion control and crash trucks left out: 10.8% and 10.2%"><i class="dot later" style="left:63.50%"></i><i class="dot" style="left:67.38%"></i></div></td><td class="num">10.8%</td><td class="num soft">10.2%</td></tr><tr class=""><th scope="row">All change orders removed</th><td class="plot"><div title="All change orders removed: 9.7% and 8.4%"><i class="dot later" style="left:52.44%"></i><i class="dot" style="left:60.81%"></i></div></td><td class="num">9.7%</td><td class="num soft">8.4%</td></tr><tr class=""><th scope="row">Items never paid at bid price kept as planned</th><td class="plot"><div title="Items never paid at bid price kept as planned: 8.2% and 7.3%"><i class="dot later" style="left:45.50%"></i><i class="dot" style="left:51.31%"></i></div></td><td class="num">8.2%</td><td class="num soft">7.3%</td></tr><tr class=""><th scope="row">No item may halve or double</th><td class="plot"><div title="No item may halve or double: 7.4% and 6.9%"><i class="dot later" style="left:43.19%"></i><i class="dot" style="left:46.13%"></i></div></td><td class="num">7.4%</td><td class="num soft">6.9%</td></tr></tbody></table>
-</figure>
-<dl class="limits">
-<div><dt>Prices are held fixed</dt><dd>A different list of amounts would have drawn different bids. So this does not show that another bidder would have cost less.</dd></div>
-<div><dt>The money is small</dt><dd>The typical (median) gap in a flip is about $42,000 in the first test and $50,000 in the second, or 2.2% and 2.8% of the job. All flips together come to 0.3% of the dollars paid.</dd></div>
-<div><dt>Only finished Texas jobs count</dt><dd>When we checked, 92% of the 2021–22 contracts were finished and 77% of the 2023–24 ones. The larger jobs take longer.</dd></div>
-<div><dt>The idea is not new</dt><dd>Hyari, Tarawneh and Katkhuda (2016) used past changes in amounts to ask who is truly lowest. We have read only the abstract. A 2022 <a href="https://www.michigan.gov/mdot/-/media/Project/Websites/MDOT/Programs/Research-Administration/Final-Reports/SPR-1717-Report.pdf">Michigan DOT report</a> draws new amounts from past changes and ranks the bids again. This project adds a rate measured on 2,137 finished contracts and two sealed tests.</dd></div>
-</dl>
+<section class="white" id="who" aria-labelledby="h-who"><div class="wrap">
+<h2 id="h-who">Who could use it?</h2>
+<p class="lead">People who price road jobs, and the offices that pay for them. On bid day, our tool points out the shaky wins.</p>
+<div class="odds">
+<div><p><b>Looked safe</b> <span>2 in 100 lost the lead</span></p><i style="--w:2%"></i></div>
+<div><p><b>Looked shaky</b> <span>45 in 100 lost the lead</span></p><i class="hot" style="--w:45%"></i></div>
 </div>
 </div></section>
 
-<section class="band grey" id="december" aria-labelledby="h-d"><div class="wrap">
-<div class="two head">
-<h2 id="h-d">45 jobs bid in December 2026</h2>
-<div><p>Texas opened these bids on 1–2 December 2026. Each job is in the group its forecast puts it in, next to how often past contracts in that group flipped. Nobody knows these outcomes yet. They take one to several years.</p>
-<p>We show groups because the middle forecasts ran too high. Contracts given about 15% flipped 10% of the time, and those given about 25% flipped 18%. We chose the cut points after the tests.</p></div>
-</div>
-<div class="groups"><section class="group" aria-labelledby="g-low"><h3 id="g-low">Low</h3><p class="rate"><b>1.6%</b> flipped in the past</p><div class="share" aria-hidden="true"><i style="width:1.6%"></i></div><p class="soft">16 of 992 test contracts, forecast up to 5%</p><details open><summary>13 December jobs</summary><table class="jobs"><thead><tr><th scope="col">County and work</th><th scope="col" class="num">Low bid</th><th scope="col" class="num">Bidders</th><th scope="col" class="num">Gap</th></tr></thead><tbody><tr><th scope="row"><b>Brown</b> <span>Preventive maintenance</span></th><td class="num">$1.9M</td><td class="num">5</td><td class="num">4.2%</td></tr><tr><th scope="row"><b>Dallas</b> <span>Bridge replacement</span></th><td class="num">$7.4M</td><td class="num">11</td><td class="num">4.4%</td></tr><tr><th scope="row"><b>Hood</b> <span>Rehabilitate existing roadway</span></th><td class="num">$12.8M</td><td class="num">5</td><td class="num">5.5%</td></tr><tr><th scope="row"><b>Karnes</b> <span>Bridge replacement</span></th><td class="num">$2.3M</td><td class="num">11</td><td class="num">6.5%</td></tr><tr><th scope="row"><b>Newton</b> <span>Surfacing or road restoration</span></th><td class="num">$3.2M</td><td class="num">3</td><td class="num">7.3%</td></tr><tr><th scope="row"><b>Madison</b> <span>Hazard elimination and safety</span></th><td class="num">$119k</td><td class="num">10</td><td class="num">10.2%</td></tr><tr><th scope="row"><b>Travis</b> <span>Highway improvement</span></th><td class="num">$2.1M</td><td class="num">3</td><td class="num">11.6%</td></tr><tr><th scope="row"><b>Tom Green</b> <span>Seal coat</span></th><td class="num">$8.8M</td><td class="num">3</td><td class="num">12.0%</td></tr><tr><th scope="row"><b>Shackelford</b> <span>Preventive maintenance</span></th><td class="num">$2.2M</td><td class="num">6</td><td class="num">12.4%</td></tr><tr><th scope="row"><b>Eastland</b> <span>Preventive maintenance</span></th><td class="num">$1.8M</td><td class="num">4</td><td class="num">12.9%</td></tr><tr><th scope="row"><b>Winkler</b><sup><a href="#n1">1</a></sup> <span>Widen road - add lanes and shoulders</span></th><td class="num">$24.1M</td><td class="num">4</td><td class="num">16.0%</td></tr><tr><th scope="row"><b>Wichita</b> <span>Hazard elimination and safety</span></th><td class="num">$1.2M</td><td class="num">6</td><td class="num">20.6%</td></tr><tr><th scope="row"><b>Andrews</b> <span>Hazard elimination and safety</span></th><td class="num">$2.0M</td><td class="num">3</td><td class="num">36.2%</td></tr></tbody></table></details></section><section class="group" aria-labelledby="g-medium"><h3 id="g-medium">Medium</h3><p class="rate"><b>10.8%</b> flipped in the past</p><div class="share" aria-hidden="true"><i style="width:10.8%"></i></div><p class="soft">85 of 787 test contracts, forecast 5% to 30%</p><details open><summary>18 December jobs</summary><table class="jobs"><thead><tr><th scope="col">County and work</th><th scope="col" class="num">Low bid</th><th scope="col" class="num">Bidders</th><th scope="col" class="num">Gap</th></tr></thead><tbody><tr><th scope="row"><b>Ellis</b> <span>Interchange improvement</span></th><td class="num">$111.5M</td><td class="num">14</td><td class="num">0.82%</td></tr><tr><th scope="row"><b>Potter</b> <span>Highway improvement</span></th><td class="num">$1.4M</td><td class="num">5</td><td class="num">1.8%</td></tr><tr><th scope="row"><b>Refugio</b> <span>Bridge replacement</span></th><td class="num">$890k</td><td class="num">6</td><td class="num">2.0%</td></tr><tr><th scope="row"><b>Galveston</b><sup><a href="#n2">2</a></sup> <span>Install noise barrier</span></th><td class="num">$2.5M</td><td class="num">10</td><td class="num">2.2%</td></tr><tr><th scope="row"><b>Potter</b> <span>Intersection improvements</span></th><td class="num">$7.5M</td><td class="num">4</td><td class="num">2.3%</td></tr><tr><th scope="row"><b>Hays</b> <span>Bridge replacement</span></th><td class="num">$2.8M</td><td class="num">15</td><td class="num">3.3%</td></tr><tr><th scope="row"><b>Angelina</b> <span>Hazard elimination and safety</span></th><td class="num">$4.3M</td><td class="num">6</td><td class="num">3.5%</td></tr><tr><th scope="row"><b>Hidalgo</b><sup><a href="#n1">1</a></sup> <span>Widen road - add lanes</span></th><td class="num">$20.0M</td><td class="num">6</td><td class="num">3.6%</td></tr><tr><th scope="row"><b>Ector</b> <span>Hazard elimination and safety</span></th><td class="num">$2.3M</td><td class="num">5</td><td class="num">4.0%</td></tr><tr><th scope="row"><b>Van Zandt</b> <span>Seal coat</span></th><td class="num">$20.0M</td><td class="num">3</td><td class="num">4.0%</td></tr><tr><th scope="row"><b>Travis</b> <span>Preventive maintenance</span></th><td class="num">$6.9M</td><td class="num">5</td><td class="num">4.6%</td></tr><tr><th scope="row"><b>El Paso</b> <span>Preventive maintenance</span></th><td class="num">$3.3M</td><td class="num">5</td><td class="num">6.1%</td></tr><tr><th scope="row"><b>De Witt</b> <span>Hazard elimination and safety</span></th><td class="num">$1.4M</td><td class="num">8</td><td class="num">6.3%</td></tr><tr><th scope="row"><b>Lubbock</b> <span>Rehabilitate existing roadway</span></th><td class="num">$2.7M</td><td class="num">8</td><td class="num">6.9%</td></tr><tr><th scope="row"><b>Lubbock</b> <span>Bridge maintenance</span></th><td class="num">$2.2M</td><td class="num">8</td><td class="num">10.0%</td></tr><tr><th scope="row"><b>El Paso</b> <span>Hazard elimination and safety</span></th><td class="num">$1.6M</td><td class="num">4</td><td class="num">11.7%</td></tr><tr><th scope="row"><b>Parker</b> <span>Seal coat</span></th><td class="num">$4.1M</td><td class="num">6</td><td class="num">16.1%</td></tr><tr><th scope="row"><b>Scurry</b> <span>Preventive maintenance</span></th><td class="num">$8.0M</td><td class="num">5</td><td class="num">16.8%</td></tr></tbody></table></details></section><section class="group" aria-labelledby="g-high"><h3 id="g-high">High</h3><p class="rate"><b>45.3%</b> flipped in the past</p><div class="share" aria-hidden="true"><i style="width:45.3%"></i></div><p class="soft">162 of 358 test contracts, forecast over 30%</p><details open><summary>14 December jobs</summary><table class="jobs"><thead><tr><th scope="col">County and work</th><th scope="col" class="num">Low bid</th><th scope="col" class="num">Bidders</th><th scope="col" class="num">Gap</th></tr></thead><tbody><tr><th scope="row"><b>Randall</b> <span>Preventive maintenance</span></th><td class="num">$7.2M</td><td class="num">2</td><td class="num">0.02%</td></tr><tr><th scope="row"><b>Montgomery</b> <span>Surfacing or road restoration</span></th><td class="num">$1.4M</td><td class="num">5</td><td class="num">0.04%</td></tr><tr><th scope="row"><b>Harris</b> <span>Surfacing or road restoration</span></th><td class="num">$2.4M</td><td class="num">7</td><td class="num">0.30%</td></tr><tr><th scope="row"><b>Mitchell</b> <span>Seal coat</span></th><td class="num">$11.7M</td><td class="num">4</td><td class="num">0.35%</td></tr><tr><th scope="row"><b>Lee</b> <span>Resurface roadway</span></th><td class="num">$1.9M</td><td class="num">7</td><td class="num">0.53%</td></tr><tr><th scope="row"><b>Hood</b> <span>Preventive maintenance</span></th><td class="num">$10.1M</td><td class="num">3</td><td class="num">0.60%</td></tr><tr><th scope="row"><b>Walker</b> <span>Intersection improvements</span></th><td class="num">$2.1M</td><td class="num">9</td><td class="num">0.68%</td></tr><tr><th scope="row"><b>Runnels</b> <span>Highway improvement</span></th><td class="num">$16.6M</td><td class="num">5</td><td class="num">0.90%</td></tr><tr><th scope="row"><b>Ellis</b> <span>Rehabilitate existing roadway</span></th><td class="num">$5.8M</td><td class="num">4</td><td class="num">1.3%</td></tr><tr><th scope="row"><b>Houston</b> <span>Bridge replacement</span></th><td class="num">$1.4M</td><td class="num">11</td><td class="num">1.6%</td></tr><tr><th scope="row"><b>Liberty</b> <span>Bridge maintenance</span></th><td class="num">$4.8M</td><td class="num">11</td><td class="num">1.7%</td></tr><tr><th scope="row"><b>De Witt</b> <span>Bridge maintenance</span></th><td class="num">$3.9M</td><td class="num">8</td><td class="num">1.9%</td></tr><tr><th scope="row"><b>Leon</b> <span>Hazard elimination and safety</span></th><td class="num">$174k</td><td class="num">10</td><td class="num">3.1%</td></tr><tr><th scope="row"><b>Bexar</b> <span>Construct pedestrian infrastructure</span></th><td class="num">$1.3M</td><td class="num">8</td><td class="num">3.1%</td></tr></tbody></table></details></section></div>
-<div class="notes soft"><p>Gap is the distance from the low bid to the second bid. Two more jobs had one bidder and are not scored. A low bid is not an award, so company names are left out.</p>
-<p id="n1">1. The item prices we have do not add up to the published totals.</p><p id="n2">2. Only 51% of this job's estimated dollars are in kinds of items with a past record.</p></div>
-</div></section>
-
-<section class="band" id="method" aria-labelledby="h-m"><div class="wrap">
-<h2 id="h-m">Method, code and data</h2>
-<div class="cols">
-<div><h3>How a forecast is made</h3><p>Take the bids as opened. For each item, draw an amount from what happened to that item on earlier finished jobs. Add up every bidder's total again. Do this 4,000 times and count how often the low bidder loses the lead. It needs everyone's prices, so it only works once bids are open.</p><p>The auction on this page runs in your browser on at most 40 items per contract. It lands within three points of the full model on all twelve.</p></div>
-<div><h3>How a flip is counted</h3><p>Multiply every bidder's prices by the amounts paid at the winner's bid price. If a rival's total is lower, the contract flipped. That is 263 of 2,137 contracts let in 2021–2024, or 12.3% (likely range 10.8% to 14.0%). Items added after the award are left out for everyone.</p><p><a href="https://github.com/FishMan2341/true-low/blob/main/PREREG.md">What we fixed before the tests</a><br><a href="https://github.com/FishMan2341/true-low/blob/main/AMENDMENTS.md">What changed after them</a><br><a href="https://github.com/FishMan2341/true-low/blob/main/RESEARCH_LEDGER.md">Everything we tried</a></p></div>
-<div><h3>Data and terms</h3><p>Data: Texas Department of Transportation, retrieved 28 December 2026. The department is not affiliated with this project and does not endorse it. Bid records are public. Its site states no open licence, so we do not re-host its files. <a href="https://github.com/FishMan2341/true-low/blob/main/TERMS.md">Terms</a></p><p><a href="https://github.com/FishMan2341/true-low">Code on GitHub</a>, MIT licence.</p></div>
-<div><h3>Who made it</h3><p>AI agents did the research and the coding, under the direction of the owner, <a href="https://github.com/FishMan2341">FishMan2341</a>. "We" on this page means the owner and those agents. The code, the forecasts and the results are public so that anyone can check them.</p></div>
-</div>
+<section class="pink" id="more" aria-labelledby="h-more"><div class="wrap">
+<h2 id="h-more"><a href="details/">See all the details</a></h2>
+<p class="lead">Every number, every limit, and real auctions to replay.</p>
 </div></section>
 </main>
-<footer><div class="wrap"><b>True Low</b><span>Data: Texas Department of Transportation. Not affiliated with or endorsed by it.</span><span>Typeface: <a href="fonts/Barlow-OFL.txt">Barlow, open licence</a></span></div></footer>
+<footer><div class="wrap">
+<p>Data: Texas Department of Transportation. Not affiliated with or endorsed by it. AI agents did the research and coding.</p>
+<p>Photo: a Houston expressway being built, not the bridge in the story. By <a href="https://catalog.archives.gov/id/557630">Danny Lyon, US National Archives</a>. <a href="https://github.com/FishMan2341/true-low">See the code</a>.</p>
+</div></footer>
+<script type="application/json" id="data">{"plan": {"pads": 13, "totals": [851850, 865650], "told": "The plan for this bridge had 13 rubber pads. Add up every part, and the winner is $13,800 cheaper."}, "real": {"pads": 5, "totals": [820250, 812200], "told": "Texas paid for only 5 pads. Now second place's prices add up to $8,050 less. Two smaller changes count too."}}</script>
 </body>
 </html>

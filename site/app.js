@@ -169,7 +169,7 @@ function full() {
 }
 
 async function start() {
-  all = (await (await fetch("auctions.json")).json()).auctions;
+  all = (await (await fetch(new URL("auctions.json", import.meta.url))).json()).auctions;
   $("go").onclick = () => $("go").textContent === "Next contract" ? load((at + 1) % all.length) : $("go").textContent === "Skip to the end" ? show("real") : play();
   $("tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) load(+b.dataset.i); };
   $("pick").onchange = (e) => load(+e.target.value);

@@ -41,6 +41,8 @@ html:not(.js) :is(.tabs,.pick,.steps,.go,.told,.amounts,.heap,.all,.hand){displa
 .top nav{display:flex;margin-right:-12px}
 .top nav a{padding:12px;text-decoration:none;font-weight:700;font-size:17px}
 .top nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.back{font-size:17px;line-height:1.4;padding-top:4px}
+.back a{font-weight:700;display:inline-block;padding-block:4px}
 .say{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 56px;align-items:end;padding-block:12px 22px}
 .say p{line-height:1.42;max-width:38em}
 .hand{font-weight:700;margin-bottom:6px}

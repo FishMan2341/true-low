@@ -1,5 +1,15 @@
 # True Low
 
+**The cheapest road bid doesn't always stay the cheapest.**
+
+![A huge concrete pillar for a new highway stands alone beside houses. The words next to it say: The cheapest road bid doesn't always stay the cheapest.](site/share.png)
+
+Texas gives each road job to the builder with the lowest total. Builders put a price on each part, but the amounts change once work starts. We kept every price and used the real amounts, and in about 1 in 8 finished jobs the winner was no longer the cheapest. This does not mean Texas chose wrong: on bid day nobody knew the real amounts, and the other builder might have done the job differently.
+
+**[See the short version](https://fishman2341.github.io/true-low/)** or [all the details](https://fishman2341.github.io/true-low/details/).
+
+## The finding in full
+
 **In about one in eight finished Texas highway contracts, the winning bid would not have ranked lowest if every bidder's submitted prices were applied to the quantities later paid.**
 
 That is 263 of 2,137 finished contracts let in 2021-2024 (12.3%, range 10.8% to 14.0%), with every bidder's prices held fixed. The rate depends on how final quantities are counted: for the 2021-2022 contracts it is 12.7% under the rule used here and runs from **7.4% to 13.4%** under other reasonable rules.
@@ -89,7 +99,7 @@ What this project adds: a measured rate over thousands of finished contracts, an
 | `forecasts/`, `results/` | committed forecasts; locked, audited and corrected results |
 | `truelow/` | the code. `rerun.py` is the score; `corrected.py` holds everything added after the tests |
 | `web/` | website data, a browser-sized replay, and [web/DATA.md](web/DATA.md) |
-| `site/`, `sitegen/` | the website, and the scripts that build it from `web/*.json` and check every number on it |
+| `site/`, `sitegen/` | the website (short page and `details/`), and the scripts that build it from `web/*.json` and check every number on it. Photo: [site/img/SOURCE.md](site/img/SOURCE.md) |
 
 Tags: `test-freeze-2` (code and forecasts before the test) and `test-result` (the locked result). `test-freeze` is an earlier freeze, replaced before any sealed file was fetched.
 

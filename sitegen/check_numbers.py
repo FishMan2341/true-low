@@ -1,4 +1,4 @@
-"""Compare every number on the built page with web/*.json. Written apart from build.py: it reads the page as text,
+"""Compare every number on the two built pages with web/*.json. Written apart from build.py: it reads the page as text,
 works each figure out again from the data, and fails if a figure differs or if any digit on the page is left unexplained."""
 import html, json, re, sys
 from datetime import date
@@ -8,10 +8,17 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 J = lambda n: json.loads((R / "web" / n).read_text(encoding="utf8"))
 A, W, M, D = J("auctions.json"), J("results.json"), J("money.json"), J("december_2026.json")
-raw = (R / "site/index.html").read_text(encoding="utf8")
-text = re.sub(r"<(script|style|head|noscript)\b.*?</\1>", " ", raw, flags=re.S)
-text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
-text = re.sub(r" ([.,)%])", r"\1", text)
+raw = (R / "site/details/index.html").read_text(encoding="utf8")
+front = (R / "site/index.html").read_text(encoding="utf8")
+
+
+def words(page, skip="script|style|head|noscript"):
+    page = re.sub(rf"<({skip})\b.*?</\1>", " ", page, flags=re.S)
+    page = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+    return re.sub(r" ([.,)%])", r"\1", page)
+
+
+text = words(raw)
 
 
 def up(x, d=0):
@@ -131,8 +138,38 @@ for x in re.finditer(r"\S*\d\S*", left):
 for a, o in zip(A["auctions"], re.findall(r"<option value=\"(\d+)\">([^:]+):", raw), strict=True):
     if a["county"] != o[1]:
         errors.append(f"contract list: {o}")
-want_raw = [f"about one in {one_in} finished contracts", f"leads by {usd(gap)}.", f"the second bidder is {usd(end)} lower", f"prices came to {usd(B[1]['final'])} and the low bidder's to {usd(B[0]['final'])}"]
+want_raw = [f"about one in {one_in} finished contracts", f"prices came to {usd(B[1]['final'])} and the low bidder's to {usd(B[0]['final'])}"]
 errors += [f"not in the page source: {w}" for w in want_raw if w not in html.unescape(raw)]
+
+# the short page: same rule, every figure explained or it fails
+left = words(front, "script|style|head|picture")
+eight = round(W["headline"]["contracts"] / W["headline"]["flips"])
+low, second = B[0], B[1]
+assert low["bid"] == min(b["bid"] for b in B) and second["bid"] == sorted(b["bid"] for b in B)[1] and second["final"] == min(b["final"] for b in B)
+want(rf"Winner {N} rubber pads at {N} each Second place {N} rubber pads at {N} each", up(pads["planned"]), usd(pads["prices"][0]), up(pads["planned"]), usd(pads["prices"][1]))
+plan_says = f"The plan for this bridge had {up(pads['planned'])} rubber pads. Add up every part, and the winner is {usd(gap)} cheaper."
+real_says = f"Texas paid for only {up(pads['final'])} pads. Now second place's prices add up to {usd(end)} less. Two smaller changes count too."
+want(rf"had {N} rubber pads. Add up every part, and the winner is {N} cheaper", up(pads["planned"]), usd(gap))
+want(rf"Winner {N} Second place {N}", usd(low["bid"]), usd(second["bid"]))
+want(rf"paid for only {N} pads. Now second place's prices add up to {N} less", up(pads["final"]), usd(end))
+want(rf"1 in {N} That is about how often the winner stopped being the cheapest. We checked {N} finished", eight, up(H["contracts"]))
+rate = {G["name"]: up(Decimal(100 * G["flips"]) / G["contracts"]) for G in D["groups"]}
+want(rf"Looked safe {N} in 100 lost the lead Looked shaky {N} in 100 lost the lead", rate["low"], rate["high"])
+for x in re.finditer(r"\S*\d\S*", left):
+    errors.append("short page, unexplained: ..." + left[max(0, x.start() - 50):x.end() + 20])
+moved = sum(1 for i in items if i["final"] != i["planned"] and i["prices"][0] != i["prices"][1])
+game = json.loads(re.search(r'id="data">(.*?)</script>', front)[1])
+checks = {
+    "two smaller changes": moved == 3,
+    "game, plan": game["plan"] == dict(pads=pads["planned"], totals=[low["bid"], second["bid"]], told=plan_says),
+    "game, real": game["real"] == dict(pads=pads["final"], totals=[low["final"], second["final"]], told=real_says),
+    "game totals add up": all(abs(sum(i[k] * i["prices"][j] for i in items) - B[j][t]) < 1 for k, t in (("planned", "bid"), ("final", "final")) for j in (0, 1)),
+    "pads drawn": front.count("<i>?</i>") == pads["planned"] and front.split('id="pads"')[1].split("</div>")[0].count("<i></i>") == pads["planned"],
+    "one in eight drawn": front.split('road eight"')[1].split("</div>")[0].count("<i") == eight and front.count('class="hit"') == 1,
+    "bars": f'--w:{rate["low"]}%' in front and f'--w:{rate["high"]}%' in front,
+    "description": front.count(f"In about 1 in {eight} finished Texas road jobs") == 2,
+}
+errors += [f"short page: {k}" for k, ok in checks.items() if not ok]
 print(f"{used} figures compared with web/*.json, {len(errors)} problems")
 print("\n".join(errors))
 sys.exit(bool(errors))
