@@ -65,7 +65,7 @@ want(rf"asked {N} for each and the runner-up asked {N}. That {N} difference help
 want(rf"Only (\w+) pads were paid for. The other (\w+) took {N} of the lead", WORD[int(pads["final"])], WORD[int(cut)], usd(cut * adv))
 want(rf"gave back {N}. At the amounts paid, the runner-up's prices come out {N} lower, about {N} of the job", usd(back), usd(end), P(end / B[1]["final"]))
 want(rf"gave this contract a {N} chance", P(g["flip_chance"]))
-want(rf"Lead on bid day \+{N} {N} pads not used \u2212{N} Two smaller changes \+{N} Lead at the amounts paid \u2212{N}", usd(gap), up(cut), usd(cut * adv), usd(back), usd(end))
+want(rf"Lead on bid day \+{N} {N} pads not paid for \u2212{N} Two smaller changes \+{N} Lead at the amounts paid \u2212{N}", usd(gap), up(cut), usd(cut * adv), usd(back), usd(end))
 
 T = W["tests"]
 c, r = [t["corrected"] for t in T], [t["as_run"] for t in T]

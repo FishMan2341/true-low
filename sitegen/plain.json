@@ -2,7 +2,7 @@
  "about": "Plain names for the items the page shows. Keyed by TxDOT item code. The official names stay in the item table on the page. No numbers here.",
  "items": {
   "40026001": "Bearing pads replaced", "61856002": "Crash trucks, parked", "04326033": "Stone slope cover",
-  "04007008": "Asphalt cut and restored", "01617002": "Compost topsoil", "04967004": "Old structures removed", "04647003": "18-inch drain pipe", "07307019": "Full-width mowing",
+  "04007008": "Asphalt cut and restored", "01617002": "Compost topsoil", "04967004": "Culvert ends removed", "04647003": "18-inch drain pipe", "07307019": "Full-width mowing",
   "05026001": "Barricades and signs", "05066041": "Erosion logs, installed", "05066043": "Erosion logs, removed", "06806011": "Traffic signals upgraded",
   "01686001": "Plant watering", "05066020": "Site exits, installed", "30766003": "Asphalt base mix", "05066024": "Site exits, removed",
   "61856005": "Crash trucks, moving", "05126033": "Concrete barrier, moved", "05106003": "Portable traffic signals", "60016002": "Message signs",

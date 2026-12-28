@@ -108,7 +108,7 @@ def values():
     lead0, lead1 = riv["bid"] - low["bid"], riv["final"] - low["final"]
     others = [t["effect"] for t in g["top"][1:]]
     assert abs(lead0 + g["top"][0]["effect"] + sum(others) - lead1) < 1 and len(others) == 2 and abs(lead1 + g["difference"]) < 1
-    steps, at, chart = [("Lead on bid day", lead0, True), (f"{number(pads['planned'] - pads['final'])} pads not used", g["top"][0]["effect"], False), ("Two smaller changes", sum(others), False), ("Lead at the amounts paid", lead1, True)], 0, ""
+    steps, at, chart = [("Lead on bid day", lead0, True), (f"{number(pads['planned'] - pads['final'])} pads not paid for", g["top"][0]["effect"], False), ("Two smaller changes", sum(others), False), ("Lead at the amounts paid", lead1, True)], 0, ""
     lo, hi = -15000, 15000
     for label, v, total in steps:
         a, b = (0, v) if total else (at, at + v)

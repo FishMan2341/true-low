@@ -11,7 +11,7 @@ Road contracts are won on unit prices. The state estimates how much of each item
 
 - The low bid was $851,850 and the runner-up bid $865,650, a gap of $13,800.
 - The plan called for 13 replacement bearing pads. The low bidder asked $10,000 each, the runner-up $13,000.
-- Eight pads were cut from the job, so the low bidder's $3,000 advantage on each of them, $24,000 in all, went away. Two smaller changes gave back $2,150. At the quantities paid, the low bidder's prices come to $820,250 and the runner-up's to $812,200.
+- Texas paid for only five of the pads, so the low bidder's $3,000 advantage on each of the other eight, $24,000 in all, went away. Two smaller changes gave back $2,150. At the quantities paid, the low bidder's prices come to $820,250 and the runner-up's to $812,200.
 
 The difference is $8,050, about 1% of the job. The bid-day score gave this contract a 21% chance of flipping. It was picked after the tests because it is easy to follow.
 

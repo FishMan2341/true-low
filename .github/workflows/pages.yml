@@ -12,7 +12,7 @@ concurrency:
   group: pages
 jobs:
   deploy:
-    # Pages needs a public repository, so do nothing until then. Pages is not switched on yet.
+    # Pages needs a public repository, so do nothing in a private copy.
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:

@@ -91,8 +91,8 @@ window.seek = (s) => {
   $("pads").style.display = sim ? "none" : ""; $("heap").style.display = sim ? "" : "none";
   const n = s < T.sim ? 0 : Math.round(4000 * clamp((s - T.sim) / 3.6) ** 2); if (sim) heap(n);
   $("flood").style.transform = `scaleY(${s < 2 ? 1 - ease((s - 1.1) / .45) : ease((s - T.done) / .45)})`;
-  line("sub", s < T.sim ? "On bid day, the winner of this bridge job leads by " + usd(bid[1] - bid[0]) + "." : sim ? "Replay the job with amounts drawn from past jobs." : s < T.done ? "Now the real job. Fewer parts are needed than planned." : `At the amounts paid, the second bidder's prices come out ${usd(B[0].final - B[1].final)} lower.`);
-  line("lt", s < T.sim ? `The plan calls for ${pad.planned} new bearing pads.` : sim ? `Winner lost its lead in ${lead.slice(0, n).filter((v) => v < 0).length.toLocaleString("en-US")} of ${n.toLocaleString("en-US")} replays` : s < T.done ? `Pads used: ${pad.planned - cut} of ${pad.planned}` : `Only ${pad.final} of ${pad.planned} planned pads were used.`);
+  line("sub", s < T.sim ? "On bid day, the winner of this bridge job leads by " + usd(bid[1] - bid[0]) + "." : sim ? "Replay the job with amounts drawn from past jobs." : s < T.done ? "Now the real job. Texas paid for fewer parts than planned." : `At the amounts paid, the second bidder's prices come out ${usd(B[0].final - B[1].final)} lower.`);
+  line("lt", s < T.sim ? `The plan calls for ${pad.planned} new bearing pads.` : sim ? `Winner lost its lead in ${lead.slice(0, n).filter((v) => v < 0).length.toLocaleString("en-US")} of ${n.toLocaleString("en-US")} replays` : s < T.done ? `Pads paid for: ${pad.planned - cut} of ${pad.planned}` : `Texas paid for ${pad.final} of ${pad.planned} planned bridge pads.`);
 };
 if (location.search === "?still") {
   document.documentElement.classList.add("still");
@@ -103,7 +103,7 @@ if (location.search === "?still") {
   block(388, "Bid day: the winner leads by " + usd(bid[1] - bid[0]), bid, [0, 1, 2]);
   block(802, "At the amounts paid: second place is " + usd(B[0].final - B[1].final) + " lower", B.map((b) => b.final), [1, 0, 2]);
   const big = document.createElement("div"); big.id = "big"; big.append($("lt"), $("pads")); S.append(big);
-  $("lt").textContent = `Only ${pad.final} of ${pad.planned} planned bridge pads were used.`; pads(pad.planned - pad.final);
+  $("lt").textContent = `Texas paid for ${pad.final} of ${pad.planned} planned bridge pads.`; pads(pad.planned - pad.final);
 } else seek(0);
 await document.fonts.ready; window.READY = true;
 </script></body>
