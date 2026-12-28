@@ -5,7 +5,8 @@ True Low re-runs each auction thousands of times at plausible final quantities a
 
 - What was fixed before looking: [PREREG.md](PREREG.md)
 - Every idea tried, failures included: [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md)
-- Result of the locked test: `RESULT.md` (exists only after it has run)
+- Result of the locked test, run once: [RESULT.md](RESULT.md). It passed: AUC .880 against .810 for the gap to the second bid, 1,031 contracts
+- An example, the money, and which items matter: [OPEN_FINDINGS.md](OPEN_FINDINGS.md)
 - Data source and terms: [TERMS.md](TERMS.md). Data: Texas Department of Transportation. Not affiliated with or endorsed by TxDOT.
 
 A "flip" means a rival's prices would have cost less at the final quantities. It comes from the luck of quantities and ordinary pricing. It never means that anyone cheated or that the award was wrong.

@@ -40,3 +40,7 @@ Numbers above use the scout's outcome rule, which had the counting mistake descr
 - A flip assumes the same quantities would have been used under another winner.
 - New items added after award are ignored; only items in the original bid are re-priced.
 - One state. State-let construction only, not maintenance or local lettings.
+
+## Locked test
+- 2021-2022 lettings, scored once from `test-freeze-2`: all marks passed. See RESULT.md.
+- After it: an item-renumbering backtest and descriptive tables on money and item categories. These changed nothing in the score.
