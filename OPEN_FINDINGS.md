@@ -41,3 +41,5 @@ One item explains over half the swing in 52% of flips. In 72% of flips the leadi
 Yes. TxDOT renumbered items in late 2024, so only 30% of items let October-December 2024 match an old number; by item family 95% match (84% of dollars; most of the rest is one tunnel job).
 Backtest on open 2019-2020 lettings, pretending every number had changed: matching by description .865, family only .863, original codes .866 (gap alone .791). Little is lost.
 Outcomes for new lettings take one to several years.
+
+Tried on the letting of 1-2 December 2026 with history from lettings through 2020 only and the item-family fallback: 45 of 47 construction jobs could be scored (two had one bidder). For 43, item prices rebuild the published totals within 0.1%. Fourteen show a flip chance over 30%, the highest 54%. This shows that scoring works, not that those forecasts are right.
