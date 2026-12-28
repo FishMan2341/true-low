@@ -144,7 +144,7 @@ async function play() {
   if (!await glide(plan, 500, id)) return;
   await wait(1300); if (id !== run) return;
   // 2. what happened: one item at a time, biggest effect first
-  step("real");
+  step("real"); told(["The real job, "], "one item at a time.");
   const q = [...plan.q]; let lead = null;
   for (const c of cells) {
     const k = c.t.item, i = a.items[k], t = state.t.map((v, j) => v + (i.final - i.planned) * i.prices[j]);

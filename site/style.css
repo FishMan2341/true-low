@@ -192,6 +192,7 @@ dd{margin-top:4px}
 footer{background:var(--road);color:#fff;border-top:7px solid var(--road);position:relative}
 footer::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 62px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:6px 36px;align-items:baseline;padding-block:30px}
+footer a{padding-block:12px}
 footer b{font-weight:800;font-size:23px;letter-spacing:-.02em;margin-right:auto}
 footer :focus-visible{outline-color:#fff}
 
@@ -241,21 +242,27 @@ body{font-size:17px}
 #items th:last-child{width:26%}
 .job b{display:none}
 .dot{width:12px;height:12px;top:9px;margin-left:-6px;box-shadow:none!important}
-.ways .later{box-shadow:inset 0 0 0 3px var(--mark)!important}
 #items tbody th{font-size:16px;white-space:normal}
 #items tbody th,#items tbody td{height:42px}
 #items tbody td{font-size:15px}
 #items .qty small{display:block;font-size:13px}
-.score .plot,.score .axis{width:36%}
 .score thead .axis span:first-child{font-size:0}
 .score thead .axis span:first-child::after{content:"50%";font-size:15px}
 .chart .num{padding-left:10px}
-.score td:last-child,.score th:last-child{white-space:normal;width:74px;line-height:1.15;font-size:15px}
-.ways .plot,.ways .axis{width:24%}
+.score :is(.plot,.axis){width:auto}
+.score :is(.num,tbody th){width:1px;white-space:nowrap;font-size:15px}
+.score thead .num{white-space:normal;line-height:1.15;font-size:14px;vertical-align:bottom}
+.score tbody th{padding-right:8px}
+.ways :is(.plot,.axis,.k){display:none}
 .ways{font-size:16px}
+.ways thead .num{white-space:nowrap}
 .steps-chart .plot{width:36%}
 .steps-chart .num{font-size:18px}
-.k{display:block;margin:0 0 2px auto}
+}
+@media (max-width:380px){
+#items tbody td{font-size:14px;letter-spacing:-.01em}
+#items th:first-child{width:33%}
+#items .qty{padding-right:4px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}

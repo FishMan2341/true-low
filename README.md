@@ -89,6 +89,7 @@ What this project adds: a measured rate over thousands of finished contracts, an
 | `forecasts/`, `results/` | committed forecasts; locked, audited and corrected results |
 | `truelow/` | the code. `rerun.py` is the score; `corrected.py` holds everything added after the tests |
 | `web/` | website data, a browser-sized replay, and [web/DATA.md](web/DATA.md) |
+| `site/`, `sitegen/` | the website, and the scripts that build it from `web/*.json` and check every number on it |
 
 Tags: `test-freeze-2` (code and forecasts before the test) and `test-result` (the locked result). `test-freeze` is an earlier freeze, replaced before any sealed file was fetched.
 
@@ -96,6 +97,7 @@ Tags: `test-freeze-2` (code and forecasts before the test) and `test-result` (th
     pip install -e .[dev]
     pytest
     node web/check.mjs
+    python -m http.server --directory site    # the website, at localhost:8000
 
 The tests and the web check need nothing else. Rebuilding results needs TxDOT's files, which are not re-hosted: `truelow/fetch.py` downloads them politely.
 

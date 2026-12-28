@@ -8,7 +8,7 @@ let id = 0; const wait = {}; ws.onmessage = (m) => { const d = JSON.parse(m.data
 const send = (method, params = {}) => new Promise((r) => { wait[++id] = r; ws.send(JSON.stringify({ id, method, params })); }), run = async (e) => (await send("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true })).result.value;
 await send("Emulation.setDeviceMetricsOverride", { width: 1080, height: 1350, deviceScaleFactor: 1, mobile: false }); await send("Page.navigate", { url });
 while (!(await run("window.READY === true"))) await new Promise((r) => setTimeout(r, 100));
-const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", FPS, "-i", "-", "-an", "-threads", "2", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] }); os.setPriority(ff.pid, low);
+const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", FPS, "-i", "-", "-an", "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-threads", "2", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] }); os.setPriority(ff.pid, low);
 const frames = Math.round((await run("LENGTH")) * FPS); let last = "", buf;
 for (let n = 0; n < frames; n++) {
   // frames with nothing moving are sent again without another screenshot
